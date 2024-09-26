@@ -1,0 +1,311 @@
+[gd_scene load_steps=21 format=3 uid="uid://bfaf1m8w4l8j4"]
+
+[ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="1_a5olj"]
+[ext_resource type="Script" path="res://scripts/car.gd" id="1_nvesk"]
+[ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="2_cfl6l"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_bh50f"]
+[ext_resource type="Script" path="res://scripts/npc.gd" id="5_cy0ib"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
+panorama = ExtResource("1_a5olj")
+
+[sub_resource type="Sky" id="Sky_dk710"]
+sky_material = SubResource("PanoramaSkyMaterial_we6u2")
+
+[sub_resource type="Environment" id="Environment_asnj5"]
+background_mode = 2
+sky = SubResource("Sky_dk710")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdoyv"]
+albedo_texture = ExtResource("2_cfl6l")
+uv1_scale = Vector3(50, 50, 50)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_girhm"]
+material = SubResource("StandardMaterial3D_vdoyv")
+size = Vector2(1000, 1000)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_abdiw"]
+data = PackedVector3Array(-500, 0.5, 500, 500, 0.5, 500, -500, -0.5, 500, 500, 0.5, 500, 500, -0.5, 500, -500, -0.5, 500, 500, 0.5, -500, -500, 0.5, -500, 500, -0.5, -500, -500, 0.5, -500, -500, -0.5, -500, 500, -0.5, -500, 500, 0.5, 500, 500, 0.5, -500, 500, -0.5, 500, 500, 0.5, -500, 500, -0.5, -500, 500, -0.5, 500, -500, 0.5, -500, -500, 0.5, 500, -500, -0.5, -500, -500, 0.5, 500, -500, -0.5, 500, -500, -0.5, -500, 500, 0.5, 500, -500, 0.5, 500, 500, 0.5, -500, -500, 0.5, 500, -500, 0.5, -500, 500, 0.5, -500, -500, -0.5, 500, 500, -0.5, 500, -500, -0.5, -500, 500, -0.5, 500, 500, -0.5, -500, -500, -0.5, -500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_epflk"]
+size = Vector3(1.5, 0.5, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fl7b3"]
+points = PackedVector3Array(-0.77381, 0.297507, -1.52351, 0.73229, -0.25, 1.39684, -0.77381, 0.297507, 1.52351, 0.797465, 0.297619, -1.52351, -0.708481, -0.25, -1.39684, 0.73229, -0.25, -1.39684, -0.708481, -0.25, 1.39684, 0.797465, 0.297619, 1.52351)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8i532"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gci1r"]
+material = SubResource("StandardMaterial3D_8i532")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.25
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pft3f"]
+size = Vector3(10, 10, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnuaj"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.25098)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ua3ri"]
+material = SubResource("StandardMaterial3D_hnuaj")
+size = Vector2(10, 10)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1iuo"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.25098)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tvn3l"]
+material = SubResource("StandardMaterial3D_r1iuo")
+size = Vector3(10, 10, 0)
+
+[node name="game" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 31.3961, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_asnj5")
+
+[node name="ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0798469, 0)
+mesh = SubResource("PlaneMesh_girhm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ground/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_abdiw")
+
+[node name="car" type="VehicleBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27126, -11.4648)
+mass = 500.0
+script = ExtResource("1_nvesk")
+
+[node name="carbody" type="MeshInstance3D" parent="car"]
+mesh = SubResource("BoxMesh_epflk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="car"]
+shape = SubResource("ConvexPolygonShape3D_fl7b3")
+
+[node name="front_left" type="VehicleWheel3D" parent="car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.855932, -0.153019, 1.22755)
+use_as_steering = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car/front_left"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="front_right" type="VehicleWheel3D" parent="car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.971877, -0.153019, 1.22755)
+use_as_steering = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car/front_right"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="back_left" type="VehicleWheel3D" parent="car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.855932, -0.153019, -1.22005)
+use_as_traction = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car/back_left"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="back_right" type="VehicleWheel3D" parent="car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.972, -0.153, -1.22)
+use_as_traction = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car/back_right"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="Camera3D" type="Camera3D" parent="car"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.662291, 0.797736)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_bh50f")
+
+[node name="speed" type="Label" parent="HUD"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_bottom = 44.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "0"
+horizontal_alignment = 2
+
+[node name="posizione" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -29.0
+offset_right = 51.0
+grow_vertical = 0
+text = "10th"
+
+[node name="timer" type="Label" parent="HUD"]
+modulate = Color(0, 0, 0, 1)
+offset_right = 64.0
+offset_bottom = 23.0
+text = "00:00.00"
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="st_checkpoint" type="Area3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.85673, 10.6551)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/st_checkpoint"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/st_checkpoint"]
+mesh = SubResource("PlaneMesh_ua3ri")
+
+[node name="in_checkpoint0" type="Area3D" parent="Node3D"]
+transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -27.0093, 5.85673, 75.4106)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint0"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint0"]
+mesh = SubResource("BoxMesh_tvn3l")
+
+[node name="in_checkpoint1" type="Area3D" parent="Node3D"]
+transform = Transform3D(-0.436425, 0, -0.899741, 0, 1, 0, 0.899741, 0, -0.436425, -59.6944, 5.85673, 75.6811)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint1"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint1"]
+mesh = SubResource("BoxMesh_tvn3l")
+
+[node name="in_checkpoint2" type="Area3D" parent="Node3D"]
+transform = Transform3D(0.967942, 0, 0.251174, 0, 1, 0, -0.251174, 0, 0.967942, -99.2651, 5.85673, 54.5343)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint2"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint2"]
+mesh = SubResource("BoxMesh_tvn3l")
+
+[node name="in_checkpoint3" type="Area3D" parent="Node3D"]
+transform = Transform3D(0.606849, 0, -0.794817, 0, 1, 0, 0.794817, 0, 0.606849, -89.7042, 5.85673, 23.4614)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint3"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint3"]
+mesh = SubResource("BoxMesh_tvn3l")
+
+[node name="en_checkpoint" type="Area3D" parent="Node3D"]
+transform = Transform3D(0.0421546, 0, -0.999111, 0, 1, 0, 0.999111, 0, 0.0421546, -34.5881, 5.85673, 9.43845)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/en_checkpoint"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/en_checkpoint"]
+mesh = SubResource("BoxMesh_tvn3l")
+
+[node name="car2" type="VehicleBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 1.271, 2.37667)
+mass = 500.0
+script = ExtResource("5_cy0ib")
+
+[node name="carbody" type="MeshInstance3D" parent="car2"]
+mesh = SubResource("BoxMesh_epflk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="car2"]
+shape = SubResource("ConvexPolygonShape3D_fl7b3")
+
+[node name="front_left" type="VehicleWheel3D" parent="car2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.855932, -0.153019, 1.22755)
+use_as_steering = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car2/front_left"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="front_right" type="VehicleWheel3D" parent="car2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.971877, -0.153019, 1.22755)
+use_as_steering = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car2/front_right"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="back_left" type="VehicleWheel3D" parent="car2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.855932, -0.153019, -1.22005)
+use_as_traction = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car2/back_left"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[node name="back_right" type="VehicleWheel3D" parent="car2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.972, -0.153, -1.22)
+use_as_traction = true
+wheel_radius = 0.4
+suspension_stiffness = 300.0
+damping_compression = 1.9
+damping_relaxation = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="car2/back_right"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.0438392, 0, 0)
+mesh = SubResource("CylinderMesh_gci1r")
+
+[connection signal="body_entered" from="Node3D/st_checkpoint" to="car" method="_on_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint0" to="car" method="_on_in_checkpoint_0_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint1" to="car" method="_on_in_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint2" to="car" method="_on_in_checkpoint_2_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint3" to="car" method="_on_in_checkpoint_3_body_entered"]
+[connection signal="body_entered" from="Node3D/en_checkpoint" to="car" method="_on_en_checkpoint_body_entered"]
