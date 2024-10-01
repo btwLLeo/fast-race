@@ -23,7 +23,7 @@ var dead_zone = 0.28
 
 func _ready() -> void:
 	max_torque = randf_range(30.0, 50.0)
-	max_speed = randf_range(30.0, 90.0)
+	max_speed = randf_range(60.0, 80.0)
 
 func _physics_process(delta: float) -> void:
 	var x = position.x if !is_nan(position.x) else 0.0

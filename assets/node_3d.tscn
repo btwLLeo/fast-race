@@ -1,18 +1,18 @@
 [gd_scene load_steps=1535 format=4 uid="uid://bfaf1m8w4l8j4"]
 
-[ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="1_a5olj"]
-[ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="2_cfl6l"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="3_bh50f"]
-[ext_resource type="Script" path="res://scripts/car.gd" id="3_uptd1"]
-[ext_resource type="Texture2D" uid="uid://cc45upxkqwwa4" path="res://Circuit/Material.001_baseColor.jpeg" id="5_wqfre"]
-[ext_resource type="Texture2D" uid="uid://bwdqlrf5rob5k" path="res://Circuit/standard_material_baseColor.png" id="6_eyqoj"]
-[ext_resource type="Texture2D" uid="uid://b060xf78efxa7" path="res://Circuit/fence_baseColor.png" id="7_eo2kw"]
-[ext_resource type="Texture2D" uid="uid://cm0dhaoqdvew2" path="res://Circuit/PARKING_baseColor.jpeg" id="8_ry7yb"]
-[ext_resource type="Texture2D" uid="uid://d2wol8qxrt44p" path="res://Circuit/ItalianColors_baseColor.jpeg" id="9_mfhe8"]
-[ext_resource type="Script" path="res://scripts/ai.gd" id="10_oe1b0"]
+[ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="1_d2vsj"]
+[ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="2_7n3y1"]
+[ext_resource type="Script" path="res://scripts/car.gd" id="3_u1yv6"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_p3dff"]
+[ext_resource type="Texture2D" uid="uid://cc45upxkqwwa4" path="res://Circuit/Material.001_baseColor.jpeg" id="5_llfos"]
+[ext_resource type="Texture2D" uid="uid://bwdqlrf5rob5k" path="res://Circuit/standard_material_baseColor.png" id="6_fouv5"]
+[ext_resource type="Texture2D" uid="uid://b060xf78efxa7" path="res://Circuit/fence_baseColor.png" id="7_83udu"]
+[ext_resource type="Texture2D" uid="uid://cm0dhaoqdvew2" path="res://Circuit/PARKING_baseColor.jpeg" id="8_jlx0v"]
+[ext_resource type="Texture2D" uid="uid://d2wol8qxrt44p" path="res://Circuit/ItalianColors_baseColor.jpeg" id="9_mnb3e"]
+[ext_resource type="Script" path="res://scripts/ai.gd" id="10_i2i03"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
-panorama = ExtResource("1_a5olj")
+panorama = ExtResource("1_d2vsj")
 
 [sub_resource type="Sky" id="Sky_dk710"]
 sky_material = SubResource("PanoramaSkyMaterial_we6u2")
@@ -24,7 +24,7 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdoyv"]
-albedo_texture = ExtResource("2_cfl6l")
+albedo_texture = ExtResource("2_7n3y1")
 uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_girhm"]
@@ -23313,7 +23313,7 @@ size = Vector3(10, 10, 0)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rlji"]
 resource_name = "Material.001"
 cull_mode = 2
-albedo_texture = ExtResource("5_wqfre")
+albedo_texture = ExtResource("5_llfos")
 roughness = 0.0764706
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vvgbc"]
@@ -23914,7 +23914,7 @@ data = PackedVector3Array(-43.0124, 1.6072, 24.8985, -43.361, 1.6072, 26.4805, -
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4ag5"]
 resource_name = "standard_material"
 cull_mode = 2
-albedo_texture = ExtResource("6_eyqoj")
+albedo_texture = ExtResource("6_fouv5")
 roughness = 0.0764706
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_grbl2"]
@@ -23955,7 +23955,7 @@ data = PackedVector3Array(61.8992, 0.2594, 270.453, 55.1769, 2.1507, 269.863, 61
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3jcmo"]
 resource_name = "fence"
 cull_mode = 2
-albedo_texture = ExtResource("7_eo2kw")
+albedo_texture = ExtResource("7_83udu")
 roughness = 0.0764706
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4hn0k"]
@@ -23996,7 +23996,7 @@ data = PackedVector3Array(61.553, 6.4319, 269.416, 55.5524, 5.719, 269.607, 55.5
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sx43k"]
 resource_name = "PARKING"
 cull_mode = 2
-albedo_texture = ExtResource("8_ry7yb")
+albedo_texture = ExtResource("8_jlx0v")
 roughness = 0.0764706
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_kvwkr"]
@@ -24256,7 +24256,7 @@ data = PackedVector3Array(170.649, 0.4453, 0.2399, 172.901, 0.5117, 1.3253, 172.
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b14vr"]
 resource_name = "ItalianColors"
 cull_mode = 2
-albedo_texture = ExtResource("9_mfhe8")
+albedo_texture = ExtResource("9_mnb3e")
 roughness = 0.0764706
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_dh6c3"]
@@ -24356,7 +24356,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 56.575
 mass = 500.0
 physics_material_override = SubResource("PhysicsMaterial_2uc8n")
 center_of_mass_mode = 1
-script = ExtResource("3_uptd1")
+script = ExtResource("3_u1yv6")
 
 [node name="Interior" type="Node3D" parent="car"]
 transform = Transform3D(1, 0, 0, 0, 1, 1.62921e-07, 0, -1.62921e-07, 1, 0, 0.875279, -1.42601e-07)
@@ -28889,7 +28889,7 @@ skeleton = NodePath("")
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.996, 1.01535)
 
 [node name="HUD" type="CanvasLayer" parent="."]
-script = ExtResource("3_bh50f")
+script = ExtResource("4_p3dff")
 
 [node name="speed" type="Label" parent="HUD"]
 modulate = Color(0, 0, 0, 1)
@@ -29307,7 +29307,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.654
 mass = 500.0
 physics_material_override = SubResource("PhysicsMaterial_2uc8n")
 center_of_mass_mode = 1
-script = ExtResource("10_oe1b0")
+script = ExtResource("10_i2i03")
 
 [node name="Interior" type="Node3D" parent="Path3D/car"]
 transform = Transform3D(1, 0, 0, 0, 1, 1.62921e-07, 0, -1.62921e-07, 1, 0, 0.875279, -1.42601e-07)
@@ -33839,7 +33839,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.8620
 mass = 500.0
 physics_material_override = SubResource("PhysicsMaterial_2uc8n")
 center_of_mass_mode = 1
-script = ExtResource("10_oe1b0")
+script = ExtResource("10_i2i03")
 
 [node name="Interior" type="Node3D" parent="Path3D/car2"]
 transform = Transform3D(1, 0, 0, 0, 1, 1.62921e-07, 0, -1.62921e-07, 1, 0, 0.875279, -1.42601e-07)

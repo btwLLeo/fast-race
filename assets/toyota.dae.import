@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://sv24d0b224hn"
-path="res://.godot/imported/toyota.dae-747b82b7556733eb2641b123d01ac955.scn"
+path="res://.godot/imported/toyota.dae-adc36ae0c2228348a6d19a3a42d887f6.scn"
 
 [deps]
 
-source_file="res://toyota.dae"
-dest_files=["res://.godot/imported/toyota.dae-747b82b7556733eb2641b123d01ac955.scn"]
+source_file="res://assets/toyota.dae"
+dest_files=["res://.godot/imported/toyota.dae-adc36ae0c2228348a6d19a3a42d887f6.scn"]
 
 [params]
 
