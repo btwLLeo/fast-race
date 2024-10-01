@@ -1,20 +1,22 @@
 extends VehicleBody3D
 
-var steps = 100
+var steps = 100000
 var strength = 0.09
-const mod = 1e6 + 3
+
+func pow2(f: Array):
+	var f1 := []
+	f1.resize(2 * len(f) - 1)
+	f1.fill(0.0)
+	for i in range(len(f)):
+		for j in range(len(f)):
+			f1[i + j] += f[i] * f[j]
+	return f1
 
 func sum_func(f: Array, f1: Array) -> Array:
 	var result = f.duplicate()
 	for x in range(len(f1)):
 		result[x] += f1[x]
 	return result
-
-func mult_func(f: Array, x: float) -> Array:
-	var v = f.duplicate()
-	for i in range(len(f)):
-		v[i] *= x
-	return v
 
 func calc(x: float, f: Array) -> float:
 	var v = 0
@@ -30,13 +32,13 @@ func der(f: Array) -> Array:
 		v.append(f[x] * x)
 	return v
 	
-func newton_raphson(x: float, f: Array, tolerance: float = 0.001) -> float:
+func newton_raphson(x: float, f: Array, tolerance: float = 1e-10) -> float:
 	var f1 = der(f)
 	for i in range(steps):
 		var fx = calc(x, f)
 		var f1x = calc(x, f1)
 
-		if abs(f1x) < tolerance:
+		if abs(f1x) < tolerance or abs(fx) < tolerance:
 			return x
 
 		var x_new = x - (fx / f1x)
@@ -45,7 +47,7 @@ func newton_raphson(x: float, f: Array, tolerance: float = 0.001) -> float:
 			return x_new
 
 		x = x_new
-	return x  # Or handle this case differently
+	return x 
 
 func dist(x: float, y: float, x1: float, y1: float) -> float:
 	var dx = pow(x - x1, 2)
@@ -55,38 +57,36 @@ func dist(x: float, y: float, x1: float, y1: float) -> float:
 		return 0
 	return s
 
+var max_speed = 60.0
 var L: float = 2.448
-var max_speed = 5.0
 
-func dxorsx(x: float, y: float, x1: float, y1: float, f: Array, v: Vector3, _delta: float, segno: float) -> float:
-	var f1 = f.duplicate()
-	while len(f1) > 2:
-		f1 = der(f1)
-	v.y = 0
-	var velocity: float = v.length() if abs(v.length()) > 0 else 1.0
+func are_vectors_roughly_aligned(vec1: Vector2, vec2: Vector2, threshold: float = 0.95) -> bool:
+	var norm_vec1 = vec1.normalized()
+	var norm_vec2 = vec2.normalized()
+
+	var dot_product = norm_vec1.dot(norm_vec2)
+
+	return dot_product > threshold
+
+func dxorsx(auto: Vector2, punto: Vector2, v: Vector2) -> float:
+	var p = punto - auto
 	
-	var slope = f1[1]
-	var v1 = Vector3(1, 0, slope * x).normalized() * velocity
-	v1 *= segno
-	print("m: ", slope)
-	print("v: ", v)
-	print("v1: ", v1)
+	if(are_vectors_roughly_aligned(p, v)):
+		return 0.0
 	
-	var p1: Vector3 = Vector3(x1 - x, 0, y1 - y)
-	print("p1: ", p1, ", from (", x, ", ", y, ") to (", x1, ", ", y1, ")")
-	
-	var v_sum = Vector3(v1.x + p1.x, 0, v1.z + p1.z)
-	print("v_sum: ", v_sum)
-	
-	var a = v.angle_to(v_sum)
-	print("a: ", a)
-	var angle = (L * tan(a / 2)) / (velocity / max_speed)
-	
-	if(angle > PI / 2):
-		angle -= PI
-	print("theta: ", atan(angle))
-	
-	return atan(angle)
+	var s = 0.0
+
+	var c = auto.x * punto.y - auto.y * punto.x
+
+	if c > 0:
+		s = -abs(p.length())
+	elif c < 0:
+		s = abs(p.length())
+
+	s = atan(s)
+
+	return s
+
 
 var downforce_coefficient = 10.0
 var max_downforce = 1000.0
@@ -98,19 +98,32 @@ var min_steering_angle = PI / 16
 
 var y_offset = 0.0
 
+var f = []
+var q = 0
+
 func _ready() -> void:
+	L *= max_speed
 	max_speed = randf_range(50.0, 70.0)
 	max_torque = randf_range(20.0, 40.0)
 	y_offset = randf_range(-5.0, 5.0)
+	
+	f = [[y_offset, 0, - 1.0 / 40.0], [y_offset, 0, 0, -1.0/100.0]]
+
+var segno = 1
+
+@onready var raycast = $RayCast3D
+# Strength of the upward force
+var upward_force = 10.0
+# Strength of the flipping impulse
+var flip_impulse = 10.0
 
 func _physics_process(delta: float) -> void:
+	if raycast.is_colliding():
+		apply_force_and_flip()
 	var velocity = linear_velocity
 	var speed = velocity.length()
 	var downforce = clamp(downforce_coefficient * speed * speed, 0, max_downforce)
 	apply_central_force(Vector3(0, -downforce, 0))
-	var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
-	var f = [y_offset, 0, 1.0 / 40.0]
-	var f_2 = [y_offset * y_offset, 0, y_offset / 20.0, 0, 1.0 / 1600.0]
 	var x = position.x
 	if(is_nan(x)):
 		x = 0
@@ -118,23 +131,32 @@ func _physics_process(delta: float) -> void:
 	if(is_nan(y)):
 		y = 0
 	
-	var f2 = sum_func(f_2, mult_func(f.duplicate(), - 2 * y))
-	f2[0] += x * x + y * y
-	f2[1] += 2 * x
-	f2[2] += 1
+	f[q][0] -= y
+	var fx = [-x, 1]
 	
-	print("der: ", der(f2))
+	var f2 = sum_func(pow2(f[q]), pow2(fx))
 	
-	var x1 = - newton_raphson(- x, der(f2))
-	var y1 = calc(x1, f.duplicate())
-	
-	var l = - dxorsx(x, y, x1, y1, f, velocity, delta, 1)
+	var x1 = newton_raphson(x, der(f2))
+	f[q][0] += y
+	var y1 = calc(x1, f[q])
+
+	var l = dxorsx(Vector2(x, y), Vector2(x1, y1), Vector2(velocity.x, velocity.z))
 	
 	steering = l * 0.2
 	
-	var acceleration = (1 - (speed / max_speed)) * 100
+	var msped = 1 - abs(steering) / max_steering_angle
+	msped *= max_speed
+	
+	var acceleration = (1 - (speed / msped)) * 100
 	
 	var rpm = $back_left.get_rpm()
 	$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
 	rpm = $back_right.get_rpm()
 	$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
+
+func apply_force_and_flip():
+	# Apply an upward force to the parent body (this body)
+	linear_velocity.y = upward_force
+
+	# Apply a rotational impulse to flip the body
+	apply_torque_impulse(Vector3(0, 0, flip_impulse))
