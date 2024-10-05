@@ -28943,39 +28943,6 @@ shape = SubResource("BoxShape3D_pft3f")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint0"]
 mesh = SubResource("BoxMesh_tvn3l")
 
-[node name="in_checkpoint1" type="Area3D" parent="Node3D"]
-transform = Transform3D(-0.436425, 0, -0.899741, 0, 1, 0, 0.899741, 0, -0.436425, -59.6944, 5.85673, 75.6811)
-metadata/start = true
-metadata/end = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint1"]
-shape = SubResource("BoxShape3D_pft3f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint1"]
-mesh = SubResource("BoxMesh_tvn3l")
-
-[node name="in_checkpoint2" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.967942, 0, 0.251174, 0, 1, 0, -0.251174, 0, 0.967942, -99.2651, 5.85673, 54.5343)
-metadata/start = true
-metadata/end = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint2"]
-shape = SubResource("BoxShape3D_pft3f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint2"]
-mesh = SubResource("BoxMesh_tvn3l")
-
-[node name="in_checkpoint3" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.606849, 0, -0.794817, 0, 1, 0, 0.794817, 0, 0.606849, -89.7042, 5.85673, 23.4614)
-metadata/start = true
-metadata/end = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint3"]
-shape = SubResource("BoxShape3D_pft3f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint3"]
-mesh = SubResource("BoxMesh_tvn3l")
-
 [node name="en_checkpoint" type="Area3D" parent="Node3D"]
 transform = Transform3D(0.0421546, 0, -0.999111, 0, 1, 0, 0.999111, 0, 0.0421546, -34.5881, 5.85673, 9.43845)
 metadata/start = true
