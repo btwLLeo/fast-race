@@ -13,7 +13,7 @@ func _process(delta: float) -> void:
 	var mi = int(time / 60)
 	var sec = int(time) % 60
 	var milli = int((time - int(time)) * 1000)
-	var speed = get_node("../car/back_right").get_rpm()
+	var speed = $"../car".rpm
 	$speed.text = str(round(speed * 1.319468915) / 10) + "km/h"
 	var secs = ""
 	if(sec < 10):
