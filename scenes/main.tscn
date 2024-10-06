@@ -32,6 +32,7 @@ texture = ExtResource("2_r7shb")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="CanvasLayer/MainMenu"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.168403
@@ -51,6 +52,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MainContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -88,7 +90,6 @@ text = "EXIT
 
 [node name="OptionContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 1
 anchors_preset = 8
@@ -159,36 +160,21 @@ popup/item_8/id = 8
 popup/item_9/text = "7680x4320"
 popup/item_9/id = 9
 
-[node name="WindowMode_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
+[node name="Vsync_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 layout_mode = 0
 offset_left = 314.0
 offset_top = 42.0
-offset_right = 434.0
+offset_right = 359.0
 offset_bottom = 68.0
-text = "Window Mode :"
-
-[node name="WindowMode_Optionbutton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
-layout_mode = 0
-offset_left = 298.0
-offset_top = 73.0
-offset_right = 474.0
-offset_bottom = 105.0
-
-[node name="Vsync_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 132.0
-offset_right = 145.0
-offset_bottom = 158.0
 text = "Vsync"
 
 [node name="Vsync_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 26.0
-offset_top = 169.0
-offset_right = 210.0
-offset_bottom = 201.0
+offset_left = 298.0
+offset_top = 73.0
+offset_right = 482.0
+offset_bottom = 105.0
 item_count = 4
 popup/item_0/text = "off"
 popup/item_1/text = "Normal"
@@ -198,36 +184,12 @@ popup/item_2/id = 2
 popup/item_3/text = "MailBox"
 popup/item_3/id = 3
 
-[node name="Color_blind" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
-layout_mode = 0
-offset_left = 318.0
-offset_top = 131.0
-offset_right = 451.0
-offset_bottom = 157.0
-text = "Color blind mode"
-
-[node name="ColorBlind_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
-layout_mode = 0
-offset_left = 298.0
-offset_top = 169.0
-offset_right = 474.0
-offset_bottom = 200.0
-selected = 0
-item_count = 4
-popup/item_0/text = "OFF"
-popup/item_1/text = "Protanopia"
-popup/item_1/id = 1
-popup/item_2/text = "Deuteranopia"
-popup/item_2/id = 2
-popup/item_3/text = "Tritanopia"
-popup/item_3/id = 3
-
 [node name="Graphics_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 layout_mode = 0
 offset_left = 26.0
-offset_top = 256.0
+offset_top = 200.0
 offset_right = 103.0
-offset_bottom = 285.0
+offset_bottom = 229.0
 text = "Graphics"
 label_settings = ExtResource("5_e7vei")
 
@@ -235,9 +197,9 @@ label_settings = ExtResource("5_e7vei")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 26.0
-offset_top = 342.0
+offset_top = 286.0
 offset_right = 378.0
-offset_bottom = 358.0
+offset_bottom = 302.0
 max_value = 20.0
 step = 5.0
 value = 10.0
@@ -357,7 +319,6 @@ text = "Return
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Option_button" to="CanvasLayer/MainMenu" method="_on_option_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Exit_button" to="CanvasLayer/MainMenu" method="_on_exit_button_pressed"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Resolution_Optionbutton" to="CanvasLayer/MainMenu" method="_on_resolution_optionbutton_item_selected"]
-[connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/WindowMode_Optionbutton" to="CanvasLayer/MainMenu" method="_on_window_mode_optionbutton_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Vsync_OptionButton" to="CanvasLayer/MainMenu" method="_on_vsync_option_button_item_selected"]
 [connection signal="value_changed" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Preset_HSlider" to="CanvasLayer/MainMenu" method="_on_preset_h_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Sound/General_HScrollBar" to="CanvasLayer/MainMenu" method="_on_general_h_scroll_bar_value_changed"]
