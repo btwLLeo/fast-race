@@ -3,6 +3,10 @@ extends CanvasLayer
 var time = 0.0
 var st = false
 var en = false
+@onready var cars = [
+	$"../VehicleBody3D"
+]
+@onready var path_3d: Path3D = $"../Path3D"
 
 func _process(delta: float) -> void:
 	if(Input.get_action_strength("freno")):
@@ -13,7 +17,7 @@ func _process(delta: float) -> void:
 	var mi = int(time / 60)
 	var sec = int(time) % 60
 	var milli = int((time - int(time)) * 1000)
-	var speed = $"../car".rpm
+	var speed = $"../VehicleBody3D".rpm
 	$speed.text = str(round(speed * 1.319468915) / 10) + "km/h"
 	var secs = ""
 	if(sec < 10):

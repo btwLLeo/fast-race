@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
-[ext_resource type="PackedScene" uid="uid://cvtq7u4uex6ei" path="res://scenes/car.tscn" id="3_2tc7t"]
 [ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="4_g143m"]
+[ext_resource type="PackedScene" uid="uid://ccyjswq16c8d5" path="res://scenes/car.tscn" id="5_8tj52"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="5_eck8b"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
@@ -64,9 +64,6 @@ point_count = 25
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_asnj5")
 
-[node name="car" parent="." instance=ExtResource("3_2tc7t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
-
 [node name="ground" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0798469, 0)
 mesh = SubResource("PlaneMesh_girhm")
@@ -110,7 +107,7 @@ text = "00:00.00"
 [node name="Node3D" type="Node3D" parent="."]
 
 [node name="st_checkpoint" type="Area3D" parent="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.0274, 5.85673, 89.6887)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 67.738, 5.85673, 90.2671)
 metadata/start = true
 metadata/end = false
 
@@ -120,19 +117,8 @@ shape = SubResource("BoxShape3D_pft3f")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/st_checkpoint"]
 mesh = SubResource("PlaneMesh_ua3ri")
 
-[node name="in_checkpoint0" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 226.855, 5.85673, 40.4631)
-metadata/start = true
-metadata/end = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint0"]
-shape = SubResource("BoxShape3D_pft3f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint0"]
-mesh = SubResource("BoxMesh_tvn3l")
-
 [node name="en_checkpoint" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.0421546, 0, -0.999111, 0, 1, 0, 0.999111, 0, 0.0421546, 67.6169, 5.85673, 90.8727)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 67.738, 5.857, 90.267)
 metadata/start = true
 metadata/end = false
 
@@ -142,8 +128,19 @@ shape = SubResource("BoxShape3D_pft3f")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/en_checkpoint"]
 mesh = SubResource("BoxMesh_tvn3l")
 
+[node name="in_checkpoint0" type="Area3D" parent="Node3D"]
+transform = Transform3D(0.980536, 0, 0.19634, 0, 1, 0, -0.19634, 0, 0.980536, 226.855, 5.85673, 40.4631)
+metadata/start = true
+metadata/end = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/in_checkpoint0"]
+shape = SubResource("BoxShape3D_pft3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint0"]
+mesh = SubResource("BoxMesh_tvn3l")
+
 [node name="in_checkpoint1" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 210.04, 5.85673, -25.4756)
+transform = Transform3D(-0.512493, 0, -0.858692, 0, 1, 0, 0.858692, 0, -0.512493, 208.575, 5.85673, -24.8477)
 metadata/start = true
 metadata/end = false
 
@@ -154,7 +151,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint2" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 156.882, 5.85673, -51.937)
+transform = Transform3D(0.0801469, 0, -0.996783, 0, 1, 0, 0.996783, 0, 0.0801469, 156.547, 5.85673, -53.6532)
 metadata/start = true
 metadata/end = false
 
@@ -165,7 +162,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint3" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 74.3495, 5.85673, -11.1195)
+transform = Transform3D(0.148379, 0, -0.988931, 0, 1, 0, 0.988931, 0, 0.148379, 74.2239, 5.85673, -10.2405)
 metadata/start = true
 metadata/end = false
 
@@ -176,7 +173,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint4" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -25.6758, 5.85673, 1.43975)
+transform = Transform3D(0.0496343, 0, -0.998768, 0, 1, 0, 0.998768, 0, 0.0496343, -26.6804, 5.85673, 4.45355)
 metadata/start = true
 metadata/end = false
 
@@ -187,7 +184,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint5" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -133.327, 5.85673, 18.4844)
+transform = Transform3D(0.945508, 0, -0.325601, 0, 1, 0, 0.325601, 0, 0.945508, -133.704, 5.85673, 19.782)
 metadata/start = true
 metadata/end = false
 
@@ -198,7 +195,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint6" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -44.5147, 5.85673, 43.6029)
+transform = Transform3D(0.993351, 0, 0.115128, 0, 1, 0, -0.115128, 0, 0.993351, -49.747, 5.85673, 44.7331)
 metadata/start = true
 metadata/end = false
 
@@ -209,7 +206,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint7" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -138.26, 5.85673, 71.4127)
+transform = Transform3D(0.981664, 0, -0.190621, 0, 1, 0, 0.190621, 0, 0.981664, -138.218, 5.85673, 71.7894)
 metadata/start = true
 metadata/end = false
 
@@ -220,7 +217,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint8" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -55.7283, 5.85673, 88.9059)
+transform = Transform3D(-0.0172778, 0, -0.999851, 0, 1, 0, 0.999851, 0, -0.0172778, -55.6864, 5.85673, 90.4547)
 metadata/start = true
 metadata/end = false
 
@@ -231,7 +228,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint9" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, -16.7974, 5.85673, 35.0926)
+transform = Transform3D(0.486824, 0, -0.873501, 0, 1, 0, 0.873501, 0, 0.486824, -11.6488, 5.85673, 33.5857)
 metadata/start = true
 metadata/end = false
 
@@ -242,7 +239,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint10" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 115.204, 5.85673, 17.8504)
+transform = Transform3D(0.380312, 0, -0.924859, 0, 1, 0, 0.924859, 0, 0.380312, 115.664, 5.85673, 21.2409)
 metadata/start = true
 metadata/end = false
 
@@ -253,7 +250,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint11" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 196.045, 5.85673, 37.0712)
+transform = Transform3D(0.992749, 0, 0.120206, 0, 1, 0, -0.120206, 0, 0.992749, 192.361, 5.85673, 4.924)
 metadata/start = true
 metadata/end = false
 
@@ -264,7 +261,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint12" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 20.5135, 5.85673, 66.7504)
+transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 188.3, 5.85673, 50.4765)
 metadata/start = true
 metadata/end = false
 
@@ -275,7 +272,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint13" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 24.4707, 5.85673, 91.6244)
+transform = Transform3D(0.981253, 0, -0.192728, 0, 1, 0, 0.192728, 0, 0.981253, 18.3597, 5.85673, 80.2659)
 metadata/start = true
 metadata/end = false
 
@@ -292,3 +289,27 @@ curve = SubResource("Curve3D_i7ws8")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
 transform = Transform3D(0.00898205, 0, -0.999895, 0, 0.999986, 0, 0.999897, 0, 0.00898203, 0, 0, 0)
+
+[node name="VehicleBody3D" parent="." instance=ExtResource("5_8tj52")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 56.663, 0.555, 90.042)
+
+[node name="Camera3D" type="Camera3D" parent="VehicleBody3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.365, 0.885, 0)
+
+[connection signal="body_entered" from="Node3D/st_checkpoint" to="VehicleBody3D" method="_on_st_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/en_checkpoint" to="VehicleBody3D" method="_on_en_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint0" to="VehicleBody3D" method="_on_in_checkpoint_0_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint1" to="VehicleBody3D" method="_on_in_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint2" to="VehicleBody3D" method="_on_in_checkpoint_2_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint3" to="VehicleBody3D" method="_on_in_checkpoint_3_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint4" to="VehicleBody3D" method="_on_in_checkpoint_4_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint5" to="VehicleBody3D" method="_on_in_checkpoint_5_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint6" to="VehicleBody3D" method="_on_in_checkpoint_6_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint7" to="VehicleBody3D" method="_on_in_checkpoint_7_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint8" to="VehicleBody3D" method="_on_in_checkpoint_8_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint9" to="VehicleBody3D" method="_on_in_checkpoint_9_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint10" to="VehicleBody3D" method="_on_in_checkpoint_10_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint11" to="VehicleBody3D" method="_on_in_checkpoint_11_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint12" to="VehicleBody3D" method="_on_in_checkpoint_12_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint13" to="VehicleBody3D" method="_on_in_checkpoint_13_body_entered"]
+[connection signal="body_entered" from="VehicleBody3D" to="VehicleBody3D" method="_on_body_entered"]

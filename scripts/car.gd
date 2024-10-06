@@ -13,10 +13,14 @@ var min_steering_angle = PI / 16
 
 var can_move = true
 
-var check = [false, false, false, false, false]
+var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+
+var last = 1
+var tot_laps = 3
 
 @onready var raycast = $RayCast3D
 @onready var giu = $RayCast3D2
+var rpm = 0
 
 var upward_force = 10.0
 var flip_impulse = 10.0
@@ -24,7 +28,8 @@ var traction = 1
 
 func _physics_process(delta: float) -> void:
 	if raycast.is_colliding():
-		apply_force_and_flip()
+		if raycast.get_collider().name == "track":
+			apply_force_and_flip()
 	if giu.is_colliding():
 		var collider = giu.get_collider()
 		if collider.name == "track":
@@ -47,8 +52,9 @@ func _physics_process(delta: float) -> void:
 		var acceleration = Input.get_axis("back", "forward") * 100
 		if(pitch):
 			acceleration = max(-1, min(1, pitch)) * 100
+		rpm = $back_left.get_rpm()
 		if(acceleration > 0):
-			var rpm = $back_left.get_rpm()
+			rpm = $back_left.get_rpm()
 			$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
 			rpm = $back_right.get_rpm()
 			$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
@@ -56,37 +62,90 @@ func _physics_process(delta: float) -> void:
 			$back_left.engine_force = acceleration * max_torque * traction
 			$back_right.engine_force = acceleration * max_torque * traction
 
-func _on_checkpoint_body_entered(_body: Node3D) -> void:
-	check[0] = true
-	get_node("../HUD").st = true
-
-func _on_in_checkpoint_0_body_entered(_body: Node3D) -> void:
-	if(check[0]):
-		check[1] = true
-
-func _on_in_checkpoint_1_body_entered(_body: Node3D) -> void:
-	if(check[1]):
-		check[2] = true
-
-func _on_in_checkpoint_2_body_entered(_body: Node3D) -> void:
-	if(check[2]):
-		check[3] = true
-
-func _on_in_checkpoint_3_body_entered(_body: Node3D) -> void:
-	if(check[3]):
-		check[4] = true
-
-func _on_en_checkpoint_body_entered(_body: Node3D) -> void:
-	if(check[4]):
-		linear_velocity = Vector3.ZERO
-		$back_left.engine_force = 0
-		$back_right.engine_force = 0
-		can_move = false
-		get_node("../HUD").en = true
-
 func apply_force_and_flip():
 	# Apply an upward force to the parent body (this body)
 	linear_velocity.y = upward_force
 
 	# Apply a rotational impulse to flip the body
 	apply_torque_impulse(Vector3(0, 0, flip_impulse))
+
+
+func _on_body_entered(body: Node) -> void:
+	if body.name == "st_checkpoint":
+		check[0] = true
+		$"../HUD".st = true
+	if body.name == "in_checkpoint" + str(last - 1):
+		check[last] = true
+		last += 1
+	if body.name == "en_checkpoint":
+		if check[-1]:
+			tot_laps -= 1
+		if tot_laps <= 0:
+			linear_velocity = Vector3.ZERO
+			$back_left.engine_force = 0
+			$back_right.engine_force = 0
+			can_move = false
+			get_node("../HUD").en = true
+
+
+func _on_st_checkpoint_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/st_checkpoint")
+
+
+func _on_en_checkpoint_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/en_checkpoint")
+
+func _on_in_checkpoint_0_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint0")
+
+
+func _on_in_checkpoint_1_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint1")
+
+
+func _on_in_checkpoint_2_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint2")
+
+
+func _on_in_checkpoint_3_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint3")
+
+
+func _on_in_checkpoint_4_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint4")
+
+
+func _on_in_checkpoint_5_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint5")
+
+
+func _on_in_checkpoint_6_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint6")
+
+
+func _on_in_checkpoint_7_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint7")
+
+
+func _on_in_checkpoint_8_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint8")
+
+
+func _on_in_checkpoint_9_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint9")
+
+
+func _on_in_checkpoint_10_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint10")
+
+
+func _on_in_checkpoint_11_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint11")
+
+
+func _on_in_checkpoint_12_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint12")
+
+
+func _on_in_checkpoint_13_body_entered(body: Node3D) -> void:
+	_on_body_entered($"../Node3D/in_checkpoint13")

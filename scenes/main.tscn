@@ -32,7 +32,6 @@ texture = ExtResource("2_r7shb")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="CanvasLayer/MainMenu"]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.168403
@@ -52,7 +51,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MainContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -90,6 +88,7 @@ text = "EXIT
 
 [node name="OptionContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 1
 anchors_preset = 8

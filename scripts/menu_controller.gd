@@ -58,7 +58,7 @@ func _load_settings():
 		_first_time()
 	else:
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		DisplayServer.window_set_size(display_resolution)
 		get_window().size = display_resolution
 		vsync = settings_file.get_value("VIDEO", "vsync")
