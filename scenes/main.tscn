@@ -1,11 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://biyyejk3jgomd"]
+[gd_scene load_steps=7 format=3 uid="uid://bde8uhyshutmo"]
 
-[ext_resource type="Script" path="res://menu_controller.gd" id="1_7x6vp"]
-[ext_resource type="Texture2D" uid="uid://bt3tuotek2m7e" path="res://00000.png" id="1_lg33l"]
-[ext_resource type="LabelSettings" uid="uid://1oyxx8ys1m6d" path="res://assets/font.res" id="2_yfgsl"]
-[ext_resource type="FontFile" uid="uid://dsinh3cvrga6h" path="res://RACESPACESTRIPE.otf" id="3_afe1h"]
-[ext_resource type="Script" path="res://scroll_label.gd" id="3_v2ba3"]
-[ext_resource type="FontFile" uid="uid://dxaq5ktx35cjv" path="res://RACESPACEREGULAR.otf" id="4_61d6v"]
+[ext_resource type="Script" path="res://scripts/menu_controller.gd" id="1_8qy3u"]
+[ext_resource type="Texture2D" uid="uid://0jwcnhkbgdqu" path="res://assets/00000.png" id="2_r7shb"]
+[ext_resource type="FontFile" uid="uid://b2i2ikvg8lweb" path="res://assets/RACESPACESTRIPE.otf" id="3_6tevt"]
+[ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="4_e5qxo"]
+[ext_resource type="LabelSettings" uid="uid://1oyxx8ys1m6d" path="res://assets/font.res" id="5_e7vei"]
+[ext_resource type="Script" path="res://scripts/scroll_label.gd" id="6_8tbhl"]
 
 [node name="main" type="Node"]
 
@@ -19,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
-script = ExtResource("1_7x6vp")
+script = ExtResource("1_8qy3u")
 
 [node name="Bg" type="TextureRect" parent="CanvasLayer/MainMenu"]
 layout_mode = 1
@@ -28,7 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_lg33l")
+texture = ExtResource("2_r7shb")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="CanvasLayer/MainMenu"]
@@ -42,7 +42,7 @@ offset_bottom = -1.52588e-05
 grow_horizontal = 2
 theme_override_colors/font_shadow_color = Color(0.968423, 0.160806, 0.156002, 1)
 theme_override_constants/shadow_outline_size = 30
-theme_override_fonts/font = ExtResource("3_afe1h")
+theme_override_fonts/font = ExtResource("3_6tevt")
 theme_override_font_sizes/font_size = 130
 text = "FAST RACE"
 horizontal_alignment = 1
@@ -68,20 +68,20 @@ theme_override_constants/separation = 20
 
 [node name="Start_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_fonts/font = ExtResource("4_e5qxo")
 theme_override_font_sizes/font_size = 44
 text = "START"
 
 [node name="Option_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_fonts/font = ExtResource("4_e5qxo")
 theme_override_font_sizes/font_size = 44
 text = "OPTIONS"
 
 [node name="Exit_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_fonts/font = ExtResource("4_e5qxo")
 theme_override_font_sizes/font_size = 44
 text = "EXIT
 "
@@ -121,7 +121,7 @@ offset_top = 2.0
 offset_right = 95.0
 offset_bottom = 31.0
 text = "General"
-label_settings = ExtResource("2_yfgsl")
+label_settings = ExtResource("5_e7vei")
 
 [node name="Resolution_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 layout_mode = 0
@@ -229,7 +229,7 @@ offset_top = 256.0
 offset_right = 103.0
 offset_bottom = 285.0
 text = "Graphics"
-label_settings = ExtResource("2_yfgsl")
+label_settings = ExtResource("5_e7vei")
 
 [node name="Preset_HSlider" type="HSlider" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 unique_name_in_owner = true
@@ -280,7 +280,7 @@ offset_top = -5.0
 offset_right = 489.0
 offset_bottom = 21.0
 text = "70%"
-script = ExtResource("3_v2ba3")
+script = ExtResource("6_8tbhl")
 
 [node name="Music_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Sound"]
 layout_mode = 0
@@ -307,7 +307,7 @@ offset_top = -5.0
 offset_right = 489.0
 offset_bottom = 21.0
 text = "67%"
-script = ExtResource("3_v2ba3")
+script = ExtResource("6_8tbhl")
 
 [node name="SFX_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Sound"]
 layout_mode = 0
@@ -334,7 +334,7 @@ offset_top = -5.0
 offset_right = 489.0
 offset_bottom = 21.0
 text = "67%"
-script = ExtResource("3_v2ba3")
+script = ExtResource("6_8tbhl")
 
 [node name="Container" type="HBoxContainer" parent="CanvasLayer/MainMenu/OptionContainer"]
 layout_mode = 2

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dsinh3cvrga6h"
-path="res://.godot/imported/RACESPACESTRIPE.otf-4c85acfe9cfd6ce0946231cb6cf06676.fontdata"
+uid="uid://b2i2ikvg8lweb"
+path="res://.godot/imported/RACESPACESTRIPE.otf-1aaed125510c1a0d2a73e8afb98955a1.fontdata"
 
 [deps]
 
-source_file="res://RACESPACESTRIPE.otf"
-dest_files=["res://.godot/imported/RACESPACESTRIPE.otf-4c85acfe9cfd6ce0946231cb6cf06676.fontdata"]
+source_file="res://assets/RACESPACESTRIPE.otf"
+dest_files=["res://.godot/imported/RACESPACESTRIPE.otf-1aaed125510c1a0d2a73e8afb98955a1.fontdata"]
 
 [params]
 

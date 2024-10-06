@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dxaq5ktx35cjv"
-path="res://.godot/imported/RACESPACEREGULAR.otf-b8a4f1dbe45d4450303297371eb398c2.fontdata"
+uid="uid://nr28cj3h87m6"
+path="res://.godot/imported/RACESPACEREGULAR.otf-8ac7609c64b4cdeedafb45a921275c64.fontdata"
 
 [deps]
 
-source_file="res://RACESPACEREGULAR.otf"
-dest_files=["res://.godot/imported/RACESPACEREGULAR.otf-b8a4f1dbe45d4450303297371eb398c2.fontdata"]
+source_file="res://assets/RACESPACEREGULAR.otf"
+dest_files=["res://.godot/imported/RACESPACEREGULAR.otf-8ac7609c64b4cdeedafb45a921275c64.fontdata"]
 
 [params]
 

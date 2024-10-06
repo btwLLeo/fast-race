@@ -57,9 +57,7 @@ func _load_settings():
 	if settings_file.load("res://settings.cfg") != OK:
 		_first_time()
 	else:
-		print("loading")
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
-		print(display_resolution)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 		DisplayServer.window_set_size(display_resolution)
 		get_window().size = display_resolution
@@ -70,7 +68,6 @@ func _load_settings():
 		audio.x = settings_file.get_value("audio", "General")
 		audio.y = settings_file.get_value("audio", "Music")
 		audio.z =settings_file.get_value("audio", "SFX")
-		print(audio)
 		%General_HScrollBar.value = audio.x
 		%Music_HScrollBar.value = audio.y
 		%SFX_HScrollBar.value = audio.z
@@ -81,7 +78,6 @@ func _load_settings():
 
 func _save_settings() -> void:
 	# -- Video
-	print(resolution_option_button.get_index())
 	settings_file.set_value("VIDEO", "Resolution", get_window().size)
 	settings_file.set_value("VIDEO", "vsync", vsync)
 	settings_file.set_value("VIDEO", "Graphics", mesh_lod)
@@ -100,7 +96,7 @@ func _ready():
 
 func _on_start_button_pressed():
 	_save_settings()
-	get_tree().change_scene_to_file("res://assets/node_3d.tscn")
+	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
 
 
 func _on_option_button_pressed():
@@ -110,7 +106,6 @@ func _on_option_button_pressed():
 
 
 func _on_exit_button_pressed():
-	print("closing")
 	_save_settings()
 	get_tree().quit()
 
@@ -120,7 +115,6 @@ func _on_exit_button_pressed():
 
 func _on_resolution_optionbutton_item_selected(index):
 	get_window().size = _get_resolution(index)
-	print(get_window().size)
 
 
 func _on_window_mode_optionbutton_item_selected(_index):

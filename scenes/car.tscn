@@ -1,7 +1,7 @@
 [gd_scene load_steps=1425 format=4 uid="uid://cvtq7u4uex6ei"]
 
+[ext_resource type="Script" path="res://scenes/carnode.gd" id="1_18o7b"]
 [ext_resource type="Script" path="res://scripts/car.gd" id="1_jvgmo"]
-[ext_resource type="Script" path="res://assets/carnode.gd" id="1_mjqxc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_37kfj"]
 rough = true
@@ -23260,7 +23260,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_c8nhm")
 
 [node name="car" type="Node3D"]
-script = ExtResource("1_mjqxc")
+script = ExtResource("1_18o7b")
 
 [node name="car" type="VehicleBody3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)

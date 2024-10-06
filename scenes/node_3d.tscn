@@ -1,13 +1,13 @@
-[gd_scene load_steps=18 format=3 uid="uid://bfaf1m8w4l8j4"]
+[gd_scene load_steps=18 format=3 uid="uid://dgu4ps22b2sdt"]
 
-[ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="1_d2vsj"]
-[ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://assets/circuito.tscn" id="1_jb1jp"]
-[ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="2_7n3y1"]
-[ext_resource type="PackedScene" uid="uid://cvtq7u4uex6ei" path="res://assets/car.tscn" id="3_vamid"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="4_p3dff"]
+[ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
+[ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
+[ext_resource type="PackedScene" uid="uid://cvtq7u4uex6ei" path="res://scenes/car.tscn" id="3_2tc7t"]
+[ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="4_g143m"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="5_eck8b"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
-panorama = ExtResource("1_d2vsj")
+panorama = ExtResource("2_165mp")
 
 [sub_resource type="Sky" id="Sky_dk710"]
 sky_material = SubResource("PanoramaSkyMaterial_we6u2")
@@ -19,7 +19,7 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdoyv"]
-albedo_texture = ExtResource("2_7n3y1")
+albedo_texture = ExtResource("4_g143m")
 uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_girhm"]
@@ -59,12 +59,12 @@ point_count = 25
 
 [node name="game" type="Node3D"]
 
-[node name="circuito" parent="." instance=ExtResource("1_jb1jp")]
+[node name="circuito" parent="." instance=ExtResource("1_afkvq")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_asnj5")
 
-[node name="car" parent="." instance=ExtResource("3_vamid")]
+[node name="car" parent="." instance=ExtResource("3_2tc7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 
 [node name="ground" type="MeshInstance3D" parent="."]
@@ -77,7 +77,7 @@ mesh = SubResource("PlaneMesh_girhm")
 shape = SubResource("ConcavePolygonShape3D_abdiw")
 
 [node name="HUD" type="CanvasLayer" parent="."]
-script = ExtResource("4_p3dff")
+script = ExtResource("5_eck8b")
 
 [node name="speed" type="Label" parent="HUD"]
 modulate = Color(0, 0, 0, 1)
