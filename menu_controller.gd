@@ -15,13 +15,13 @@ var vsync: int = 0
 # - x : General , y : Music , z : SFX
 var audio: Vector3 = Vector3(70.0, 70.0, 70.0)
 var display_resolution : Vector2i = DisplayServer.screen_get_size()
+var mesh_lod = 1.1
 
 
 @onready var resolution_option_button = get_node("%Resolution_Optionbutton")
 @onready var option_container = get_node("%OptionContainer")
 @onready var main_container = get_node("%MainContainer")
 @onready var title = get_node("Title")
-
 
 
 func _get_resolution(index) -> Vector2i:
@@ -37,15 +37,14 @@ func _check_resolution(resolution: Vector2i):
 
 func _first_time() -> void:
 	DisplayServer.window_set_size(DisplayServer.screen_get_size())
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	DisplayServer.window_set_vsync_mode(vsync)
 	resolution_option_button.select(_check_resolution(DisplayServer.screen_get_size()))
+	get_tree().root.mesh_lod_threshold = mesh_lod
 	# -- Video
-	settings_file.set_value("VIDEO", "Resolution", _get_resolution(resolution_option_button.get_index()))
+	settings_file.set_value("VIDEO", "Resolution", get_window().size)
 	settings_file.set_value("VIDEO", "vsync", vsync)
-	settings_file.set_value("VIDEO", "Window Mode", _get_resolution(resolution_option_button.get_index()))
-	settings_file.set_value("VIDEO", "Graphics", _get_resolution(resolution_option_button.get_index()))
-	settings_file.set_value("VIDEO", "Color blind", _get_resolution(resolution_option_button.get_index()))
+	settings_file.set_value("VIDEO", "Graphics", mesh_lod)
 	# -- audio
 	settings_file.set_value("audio", "General", audio.x)
 	settings_file.set_value("audio", "Music", audio.y)
@@ -58,24 +57,34 @@ func _load_settings():
 	if settings_file.load("res://settings.cfg") != OK:
 		_first_time()
 	else:
+		print("loading")
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
+		print(display_resolution)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		DisplayServer.window_set_size(display_resolution)
 		get_window().size = display_resolution
+		vsync = settings_file.get_value("VIDEO", "vsync")
+		DisplayServer.window_set_vsync_mode(vsync)
+		mesh_lod = settings_file.get_value("VIDEO", "Graphics")
+		get_tree().root.mesh_lod_threshold = mesh_lod
 		audio.x = settings_file.get_value("audio", "General")
 		audio.y = settings_file.get_value("audio", "Music")
 		audio.z =settings_file.get_value("audio", "SFX")
-		%General_HScrollBar.value = audio.x 
-		%Music_HScrollbar.value = audio.y
-		%SFX_Hscrollbar.value = audio.z
+		print(audio)
+		%General_HScrollBar.value = audio.x
+		%Music_HScrollBar.value = audio.y
+		%SFX_HScrollBar.value = audio.z
+		%Vsync_OptionButton.select(vsync)
+		%Preset_HSlider.value = mesh_lod * 10 - 1
 
 
 
 func _save_settings() -> void:
 	# -- Video
-	settings_file.set_value("VIDEO", "Resolution", _get_resolution(resolution_option_button.get_index()))
+	print(resolution_option_button.get_index())
+	settings_file.set_value("VIDEO", "Resolution", get_window().size)
 	settings_file.set_value("VIDEO", "vsync", vsync)
-	settings_file.set_value("VIDEO", "Window Mode", _get_resolution(resolution_option_button.get_index()))
-	settings_file.set_value("VIDEO", "Graphics", _get_resolution(resolution_option_button.get_index()))
-	settings_file.set_value("VIDEO", "Color blind", _get_resolution(resolution_option_button.get_index()))
+	settings_file.set_value("VIDEO", "Graphics", mesh_lod)
 	# -- audio
 	settings_file.set_value("audio", "General", audio.x)
 	settings_file.set_value("audio", "Music", audio.y)
@@ -90,9 +99,8 @@ func _ready():
 
 
 func _on_start_button_pressed():
-	# Put your load scene here
-	# Check the documentation https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html
-	pass  # Replace with function body.
+	_save_settings()
+	get_tree().change_scene_to_file("res://assets/node_3d.tscn")
 
 
 func _on_option_button_pressed():
@@ -102,6 +110,8 @@ func _on_option_button_pressed():
 
 
 func _on_exit_button_pressed():
+	print("closing")
+	_save_settings()
 	get_tree().quit()
 
 
@@ -110,15 +120,16 @@ func _on_exit_button_pressed():
 
 func _on_resolution_optionbutton_item_selected(index):
 	get_window().size = _get_resolution(index)
+	print(get_window().size)
 
 
 func _on_window_mode_optionbutton_item_selected(_index):
 	pass  # Replace with function body.
 
 
-func _on_preset_h_slider_value_changed(_value):
-	# start here https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html
-	pass  # Replace with function body.
+func _on_preset_h_slider_value_changed(value):
+	mesh_lod = (value + 1) / 10
+	get_tree().root.mesh_lod_threshold = mesh_lod
 
 
 # -- audio TAB --

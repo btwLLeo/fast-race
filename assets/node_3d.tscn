@@ -1,8 +1,7 @@
-[gd_scene load_steps=19 format=3 uid="uid://bfaf1m8w4l8j4"]
+[gd_scene load_steps=18 format=3 uid="uid://bfaf1m8w4l8j4"]
 
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="1_d2vsj"]
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://assets/circuito.tscn" id="1_jb1jp"]
-[ext_resource type="PackedScene" uid="uid://biyyejk3jgomd" path="res://main.tscn" id="1_ptrag"]
 [ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="2_7n3y1"]
 [ext_resource type="PackedScene" uid="uid://cvtq7u4uex6ei" path="res://assets/car.tscn" id="3_vamid"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="4_p3dff"]
@@ -59,8 +58,6 @@ _data = {
 point_count = 25
 
 [node name="game" type="Node3D"]
-
-[node name="main" parent="." instance=ExtResource("1_ptrag")]
 
 [node name="circuito" parent="." instance=ExtResource("1_jb1jp")]
 

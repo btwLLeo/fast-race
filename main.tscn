@@ -183,6 +183,7 @@ offset_bottom = 158.0
 text = "Vsync"
 
 [node name="Vsync_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 26.0
 offset_top = 169.0
@@ -231,6 +232,7 @@ text = "Graphics"
 label_settings = ExtResource("2_yfgsl")
 
 [node name="Preset_HSlider" type="HSlider" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 26.0
 offset_top = 342.0
@@ -238,7 +240,7 @@ offset_right = 378.0
 offset_bottom = 358.0
 max_value = 20.0
 step = 5.0
-value = 5.0
+value = 10.0
 
 [node name="Preset_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Preset_HSlider"]
 layout_mode = 0
