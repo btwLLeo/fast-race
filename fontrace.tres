@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://ben1t44cyn1rv"]
+
+[ext_resource type="FontFile" uid="uid://dsinh3cvrga6h" path="res://RACESPACESTRIPE.otf" id="1_ph0hk"]
+
+[resource]
+base_font = ExtResource("1_ph0hk")

@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://biyyejk3jgomd"]
+[gd_scene load_steps=7 format=3 uid="uid://biyyejk3jgomd"]
 
 [ext_resource type="Script" path="res://menu_controller.gd" id="1_7x6vp"]
 [ext_resource type="Texture2D" uid="uid://bt3tuotek2m7e" path="res://00000.png" id="1_lg33l"]
-[ext_resource type="LabelSettings" path="res://assets/font.res" id="2_yfgsl"]
+[ext_resource type="LabelSettings" uid="uid://1oyxx8ys1m6d" path="res://assets/font.res" id="2_yfgsl"]
+[ext_resource type="FontFile" uid="uid://dsinh3cvrga6h" path="res://RACESPACESTRIPE.otf" id="3_afe1h"]
 [ext_resource type="Script" path="res://scroll_label.gd" id="3_v2ba3"]
+[ext_resource type="FontFile" uid="uid://dxaq5ktx35cjv" path="res://RACESPACEREGULAR.otf" id="4_61d6v"]
 
 [node name="main" type="Node"]
 
@@ -29,6 +31,24 @@ grow_vertical = 2
 texture = ExtResource("1_lg33l")
 expand_mode = 1
 
+[node name="Title" type="Label" parent="CanvasLayer/MainMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.168403
+anchor_top = 0.155864
+anchor_right = 0.855903
+anchor_bottom = 0.376543
+offset_bottom = -1.52588e-05
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.968423, 0.160806, 0.156002, 1)
+theme_override_constants/shadow_outline_size = 30
+theme_override_fonts/font = ExtResource("3_afe1h")
+theme_override_font_sizes/font_size = 130
+text = "FAST RACE"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="MainContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
@@ -40,22 +60,29 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -120.0
 offset_top = -50.0
-offset_right = 120.0
-offset_bottom = 100.0
+offset_right = 109.0
+offset_bottom = 129.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 20
 
 [node name="Start_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_font_sizes/font_size = 44
 text = "START"
 
 [node name="Option_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
-text = "OPTION"
+theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_font_sizes/font_size = 44
+text = "OPTIONS"
 
 [node name="Exit_button" type="Button" parent="CanvasLayer/MainMenu/MainContainer"]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_61d6v")
+theme_override_font_sizes/font_size = 44
 text = "EXIT
 "
 
@@ -323,24 +350,6 @@ text = "Apply
 layout_mode = 2
 text = "Return
 "
-
-[node name="Label" type="Label" parent="CanvasLayer/MainMenu"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -197.0
-offset_right = 130.0
-offset_bottom = -73.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 41
-text = "FAST RACE"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Start_button" to="CanvasLayer/MainMenu" method="_on_start_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Option_button" to="CanvasLayer/MainMenu" method="_on_option_button_pressed"]
