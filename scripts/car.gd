@@ -16,7 +16,8 @@ var can_move = true
 var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 
 var last = 1
-var tot_laps = 3
+var tot_laps = 2
+var laps_done = 0
 
 @onready var raycast = $RayCast3D
 @onready var giu = $RayCast3D2
@@ -28,7 +29,7 @@ var traction = 1
 
 func _physics_process(delta: float) -> void:
 	if raycast.is_colliding():
-		if raycast.get_collider().name == "track":
+		if raycast.get_collider().name == "track" or raycast.get_collider().name == "grass":
 			apply_force_and_flip()
 	if giu.is_colliding():
 		var collider = giu.get_collider()
@@ -47,30 +48,35 @@ func _physics_process(delta: float) -> void:
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
 		steering = lerp(steering, max(-PI/4, min(PI/4, Input.get_axis("right", "left"))) * steering_factor * 0.35, 5 * delta)
 		if(roll):
-			steering = lerp(steering, max(-PI/4, min(PI/4, roll)) * steering_factor * 0.35, 5 * delta)
+			steering = lerp(steering, max(-PI/4, min(PI/4, roll)) * steering_factor * 0.55, 5 * delta)
 		
 		var acceleration = Input.get_axis("back", "forward") * 100
-		if(pitch):
+		if pitch:
 			acceleration = max(-1, min(1, pitch)) * 100
 		rpm = $back_left.get_rpm()
-		if(acceleration > 0):
+		
+		if acceleration * sign(rpm) > 0:
 			rpm = $back_left.get_rpm()
 			$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
 			rpm = $back_right.get_rpm()
 			$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
 		else:
-			$back_left.engine_force = acceleration * max_torque * traction
-			$back_right.engine_force = acceleration * max_torque * traction
+			$back_left.engine_force = 0
+			$back_right.engine_force = 0
+			$back_left.brake = abs(acceleration) * traction
+			$back_right.brake = abs(acceleration) * traction
+			$front_left.brake = abs(acceleration) * traction
+			$front_left2.brake = abs(acceleration) * traction
+	
 
 func apply_force_and_flip():
-	# Apply an upward force to the parent body (this body)
 	linear_velocity.y = upward_force
 
-	# Apply a rotational impulse to flip the body
 	apply_torque_impulse(Vector3(0, 0, flip_impulse))
 
 
 func _on_body_entered(body: Node) -> void:
+	print(check)
 	if body.name == "st_checkpoint":
 		check[0] = true
 		$"../HUD".st = true
@@ -79,8 +85,11 @@ func _on_body_entered(body: Node) -> void:
 		last += 1
 	if body.name == "en_checkpoint":
 		if check[-1]:
-			tot_laps -= 1
-		if tot_laps <= 0:
+			laps_done += 1
+			check.fill(false)
+			check[0] = true
+			last = 1
+		if laps_done >= tot_laps:
 			linear_velocity = Vector3.ZERO
 			$back_left.engine_force = 0
 			$back_right.engine_force = 0

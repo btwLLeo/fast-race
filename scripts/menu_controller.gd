@@ -50,11 +50,11 @@ func _first_time() -> void:
 	settings_file.set_value("audio", "Music", audio.y)
 	settings_file.set_value("audio", "SFX", audio.z)
 
-	settings_file.save("res://settings.cfg")
+	settings_file.save(OS.get_user_data_dir() + "/settings.cfg")
 
 
 func _load_settings():
-	if settings_file.load("res://settings.cfg") != OK:
+	if settings_file.load(OS.get_user_data_dir() + "/settings.cfg") != OK:
 		_first_time()
 	else:
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
@@ -86,7 +86,8 @@ func _save_settings() -> void:
 	settings_file.set_value("audio", "Music", audio.y)
 	settings_file.set_value("audio", "SFX", audio.z)
 
-	settings_file.save("res://settings.cfg")
+	var file_path = OS.get_user_data_dir() + "/settings.cfg"
+	settings_file.save(file_path)
 
 
 func _ready():

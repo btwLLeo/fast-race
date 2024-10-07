@@ -6,7 +6,17 @@ var en = false
 @onready var cars = [
 	$"../VehicleBody3D"
 ]
-@onready var path_3d: Path3D = $"../Path3D"
+var classifica = []
+@onready var path: Path3D = $"../Path3D"
+
+func sort_pos(a, b) -> bool:
+	if a.progress + path.curve.get_closest_offset(a.position) < b.progress + path.curve.get_closest_offset(b.position):
+		return true
+	return false
+
+func _ready() -> void:
+	classifica.resize(len(cars))
+	classifica.fill(0)
 
 func _process(delta: float) -> void:
 	if(Input.get_action_strength("freno")):
