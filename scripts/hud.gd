@@ -30,9 +30,6 @@ func ordinal_position(n: int) -> String:
 func _process(delta: float) -> void:
 	cars.sort_custom(sort_pos)
 	$posizione.text = ordinal_position(cars.find($"../Path3D/car") + 1)
-	if(Input.get_action_strength("freno")):
-		st = !st
-		en = !en
 	if(st && !en):
 		time += delta
 	var mi = int(time / 60)
