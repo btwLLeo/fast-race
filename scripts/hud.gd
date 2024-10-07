@@ -4,21 +4,32 @@ var time = 0.0
 var st = false
 var en = false
 @onready var cars = [
-	$"../VehicleBody3D"
+	$"../Path3D/car",
+	$"../Path3D/npc"
 ]
 var classifica = []
 @onready var path: Path3D = $"../Path3D"
+@onready var path_follow_3d: PathFollow3D = $"../Path3D/PathFollow3D"
 
 func sort_pos(a, b) -> bool:
-	if a.progress + path.curve.get_closest_offset(a.position) < b.progress + path.curve.get_closest_offset(b.position):
-		return true
-	return false
+	return a.laps_done + path.curve.get_closest_offset(a.position) > b.laps_done + path.curve.get_closest_offset(b.position)
 
 func _ready() -> void:
 	classifica.resize(len(cars))
 	classifica.fill(0)
 
+func ordinal_position(n: int) -> String:
+	if n % 10 == 1 and n % 100 != 11:
+		return str(n) + "st"
+	elif n % 10 == 2 and n % 100 != 12:
+		return str(n) + "nd"
+	elif n % 10 == 3 and n % 100 != 13:
+		return str(n) + "rd"
+	return str(n) + "th"
+
 func _process(delta: float) -> void:
+	cars.sort_custom(sort_pos)
+	$posizione.text = ordinal_position(cars.find($"../Path3D/car") + 1)
 	if(Input.get_action_strength("freno")):
 		st = !st
 		en = !en
@@ -27,7 +38,7 @@ func _process(delta: float) -> void:
 	var mi = int(time / 60)
 	var sec = int(time) % 60
 	var milli = int((time - int(time)) * 1000)
-	var speed = $"../VehicleBody3D".rpm
+	var speed = $"../Path3D/car".rpm
 	$speed.text = str(round(speed * 1.319468915) / 10) + "km/h"
 	var secs = ""
 	if(sec < 10):

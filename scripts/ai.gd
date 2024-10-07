@@ -19,9 +19,16 @@ var max_speed = 60.0
 var max_rpm = 4000
 var max_torque = 30
 
+var laps_done = 0
+var pro = 0.0
+
+var last = 1
+@onready var py = position.y
+
 var dead_zone = 0.28
 
 func _ready() -> void:
+	follow.h_offset = randf_range(-0.5, 0.5)
 	max_torque = randf_range(30.0, 50.0)
 	max_speed = randf_range(60.0, 80.0)
 
@@ -40,18 +47,66 @@ func _physics_process(delta: float) -> void:
 	var tangent = (p2 - p1).normalized()
 	
 	var l = calculate_steering_angle(Vector2(x, y), Vector2(x1, y1), Vector2(tangent.x, tangent.z) * linear_velocity.length(), Vector2(linear_velocity.x, linear_velocity.z))
-	steering = l * 0.175
 	
-	var msped = 1 - abs(steering) / max_steering_angle
+	var msped = 1 - abs(l * 0.175) / max_steering_angle
 	msped *= max_speed
-	var speed = linear_velocity.length()
+	var speed = linear_velocity.length() if abs(linear_velocity.length()) > 0 else 1.0
 	var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
-	if abs(steering) < dead_zone:
+	steering = atan(2.448 * tan(l / 2) / (speed / max_speed)) * 0.175
+	if abs(steering) < 0.26:
 		steering = 0
 	var acceleration = (1 - (speed / msped)) * 70
 	follow.progress += speed * delta
-	
+	pro += speed * delta
+	laps_done = floor(pro / path.curve.get_baked_length())
+	if $RayCast3D2.is_colliding() and $RayCast3D2.get_collider().name != "grass":
+		go_to_last_checkpoint()
 	var rpm = $back_left.get_rpm()
 	$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
 	rpm = $back_right.get_rpm()
 	$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
+
+func _on_body_entered(body: Node) -> void:
+	if body.name.begins_with("in_checkpoint"):
+		var num_str = body.name.replace("in_checkpoint", "")
+		var last_num = int(num_str)
+		last = last_num
+	if body.name == "en_checkpoint":
+		last = 0
+
+func go_to_last_checkpoint() -> void:
+	position = get_node("../../Node3D/in_checkpoint" + str(last)).position
+	position.y = py 
+
+func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/st_checkpoint")
+func _on_en_checkpoint_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/en_checkpoint")
+func _on_in_checkpoint_0_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint0")
+func _on_in_checkpoint_1_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint1")
+func _on_in_checkpoint_2_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint2")
+func _on_in_checkpoint_3_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint3")
+func _on_in_checkpoint_4_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint4")
+func _on_in_checkpoint_5_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint5")
+func _on_in_checkpoint_6_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint6")
+func _on_in_checkpoint_7_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint7")
+func _on_in_checkpoint_8_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint8")
+func _on_in_checkpoint_9_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint9")
+func _on_in_checkpoint_10_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint10")
+func _on_in_checkpoint_11_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint11")
+func _on_in_checkpoint_12_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint12")
+func _on_in_checkpoint_13_body_entered(_body: Node3D) -> void:
+	_on_body_entered($"../../Node3D/in_checkpoint13")

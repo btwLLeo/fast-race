@@ -1251,9 +1251,9 @@ shape = SubResource("ConcavePolygonShape3D_csd67")
 mesh = SubResource("ArrayMesh_xlf2p")
 skeleton = NodePath("")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Plane_009/Plane_009_standard_material_0"]
+[node name="grass" type="StaticBody3D" parent="Plane_009/Plane_009_standard_material_0"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane_009/Plane_009_standard_material_0/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane_009/Plane_009_standard_material_0/grass"]
 shape = SubResource("ConcavePolygonShape3D_j8q7s")
 
 [node name="Plane_010" type="Node3D" parent="."]
@@ -1307,6 +1307,8 @@ mesh = SubResource("ArrayMesh_cf10f")
 skeleton = NodePath("")
 
 [node name="track" type="StaticBody3D" parent="TRACK/TRACK_Material_001_0"]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TRACK/TRACK_Material_001_0/track"]
 shape = SubResource("ConcavePolygonShape3D_ux04u")
@@ -1316,6 +1318,8 @@ mesh = SubResource("ArrayMesh_hu82m")
 skeleton = NodePath("")
 
 [node name="track" type="StaticBody3D" parent="TRACK/TRACK_ItalianColors_0"]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TRACK/TRACK_ItalianColors_0/track"]
 shape = SubResource("ConcavePolygonShape3D_el8qr")
@@ -1327,6 +1331,8 @@ mesh = SubResource("ArrayMesh_mvdwl")
 skeleton = NodePath("")
 
 [node name="track" type="StaticBody3D" parent="TRACK_001/TRACK_001_Material_001_0"]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TRACK_001/TRACK_001_Material_001_0/track"]
 shape = SubResource("ConcavePolygonShape3D_lm7uq")

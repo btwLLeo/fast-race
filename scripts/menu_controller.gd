@@ -37,7 +37,7 @@ func _check_resolution(resolution: Vector2i):
 
 func _first_time() -> void:
 	DisplayServer.window_set_size(DisplayServer.screen_get_size())
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_vsync_mode(vsync)
 	resolution_option_button.select(_check_resolution(DisplayServer.screen_get_size()))
 	get_tree().root.mesh_lod_threshold = mesh_lod
