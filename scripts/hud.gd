@@ -53,3 +53,4 @@ func _process(delta: float) -> void:
 	else:
 		millis = str(milli)
 	$timer.text = mins + ":" + secs + "." + millis
+		

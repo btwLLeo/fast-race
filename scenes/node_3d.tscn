@@ -1,10 +1,11 @@
-[gd_scene load_steps=20 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=21 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
 [ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="4_g143m"]
 [ext_resource type="Texture2D" uid="uid://b7vgna4jvirp1" path="res://assets/pause-removebg-preview.png" id="5_4f4yj"]
 [ext_resource type="PackedScene" uid="uid://ccyjswq16c8d5" path="res://scenes/car.tscn" id="5_8tj52"]
+[ext_resource type="PackedScene" uid="uid://24kni2dg82tu" path="res://scenes/pausemenu.tscn" id="5_dk4xh"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="5_eck8b"]
 [ext_resource type="PackedScene" uid="uid://3ky71scxwxxw" path="res://scenes/npc.tscn" id="6_eyebx"]
 
@@ -77,6 +78,8 @@ shape = SubResource("ConcavePolygonShape3D_abdiw")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("5_eck8b")
+
+[node name="pausemenu" parent="HUD" instance=ExtResource("5_dk4xh")]
 
 [node name="speed" type="Label" parent="HUD"]
 modulate = Color(0, 0, 0, 1)
@@ -319,6 +322,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
+[connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/car" method="_on_en_checkpoint_body_entered"]
