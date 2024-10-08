@@ -15,7 +15,8 @@ func _on_resume_pressed() -> void:
 	resume()
 
 func _on_quit_pressed() -> void:
-	get_tree().change_scene("res://scenes/main.tscn")
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_restart_pressed() -> void:
 	resume()

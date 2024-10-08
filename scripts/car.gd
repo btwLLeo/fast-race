@@ -24,8 +24,8 @@ var laps_done = 0
 @onready var py = position.y
 var rpm = 0
 
-var upward_force = 10.0
-var flip_impulse = 10.0
+var upward_force = 5.0
+var flip_impulse = 5.0
 var traction = 1
 
 var dead_zone = 0.3
@@ -46,8 +46,8 @@ func _physics_process(delta: float) -> void:
 		var downforce = clamp(downforce_coefficient * speed * speed, 0, max_downforce)
 		apply_central_force(Vector3(0, -downforce, 0))
 		var gyro_data = Input.get_gravity()
-		roll = gyro_data.x * -1
-		pitch = gyro_data.z * -1
+		roll = gyro_data.x * (-PI/4) / 9.81
+		pitch = gyro_data.z * -1.0 / 9.81
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
 		steering = lerp(steering, max(-PI/4, min(PI/4, Input.get_axis("right", "left"))) * steering_factor * 0.35, 5 * delta)
 		if(roll):
