@@ -28,6 +28,8 @@ var upward_force = 10.0
 var flip_impulse = 10.0
 var traction = 1
 
+var dead_zone = 0.3
+
 func _physics_process(delta: float) -> void:
 	if raycast.is_colliding():
 		if raycast.get_collider().name == "track" or raycast.get_collider().name == "grass":
@@ -49,11 +51,13 @@ func _physics_process(delta: float) -> void:
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
 		steering = lerp(steering, max(-PI/4, min(PI/4, Input.get_axis("right", "left"))) * steering_factor * 0.35, 5 * delta)
 		if(roll):
-			steering = lerp(steering, max(-PI/4, min(PI/4, roll)) * steering_factor * 0.55, 5 * delta)
+			steering = lerp(steering, max(-PI/4, min(PI/4, roll)) * 0.35, 5 * delta)
 		
 		var acceleration = Input.get_axis("back", "forward") * 100
 		if pitch:
-			acceleration = max(-1, min(1, pitch)) * 100
+			if abs(pitch) < dead_zone:
+				pitch = 0
+			acceleration = max(-2, min(2, pitch)) * 100
 		rpm = $back_left.get_rpm()
 		
 		if acceleration * sign(rpm) > 0:
