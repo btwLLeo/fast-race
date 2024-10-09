@@ -15,7 +15,7 @@ var can_move = true
 
 var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 
-var last = 1
+var last = -1
 var tot_laps = 2
 var laps_done = 0
 
@@ -31,6 +31,8 @@ var traction = 1
 var dead_zone = 0.3
 
 func _physics_process(delta: float) -> void:
+	if Input.get_action_strength("freno"):
+		go_to_last_checkpoint()
 	if raycast.is_colliding():
 		if raycast.get_collider().name == "track" or raycast.get_collider().name == "grass":
 			apply_force_and_flip()
@@ -84,7 +86,7 @@ func _on_body_entered(body: Node) -> void:
 	if body.name == "st_checkpoint":
 		check[0] = true
 		$"../../HUD".st = true
-	if body.name == "in_checkpoint" + str(last - 1):
+	if body.name == "in_checkpoint" + str(last + 1):
 		check[last] = true
 		last += 1
 	if body.name == "en_checkpoint":
@@ -92,7 +94,7 @@ func _on_body_entered(body: Node) -> void:
 			laps_done += 1
 			check.fill(false)
 			check[0] = true
-			last = 1
+			last = -1
 		if laps_done >= tot_laps:
 			linear_velocity = Vector3.ZERO
 			$back_left.engine_force = 0
@@ -101,38 +103,77 @@ func _on_body_entered(body: Node) -> void:
 			$"../../HUD".en = true
 
 func go_to_last_checkpoint() -> void:
-	position = get_node("../../Node3D/in_checkpoint" + str(last)).position
+	if last != -1:
+		position = get_node("../../Node3D/in_checkpoint" + str(last)).position
+		rotation.y = get_node("../../Node3D/in_checkpoint" + str(last)).rotation.y
+	else:
+		position = get_node("../../Node3D/st_checkpoint").position
+		rotation.y = get_node("../../Node3D/st_checkpoint").rotation.y
+	linear_velocity = Vector3.ZERO
+	$back_left.engine_force = 0
+	$back_right.engine_force = 0
 	position.y = py 
 
 func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/st_checkpoint")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/st_checkpoint")
+
 func _on_en_checkpoint_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/en_checkpoint")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/en_checkpoint")
+
 func _on_in_checkpoint_0_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint0")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint0")
+
 func _on_in_checkpoint_1_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint1")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint1")
+
 func _on_in_checkpoint_2_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint2")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint2")
+
 func _on_in_checkpoint_3_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint3")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint3")
+
 func _on_in_checkpoint_4_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint4")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint4")
+
 func _on_in_checkpoint_5_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint5")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint5")
+
 func _on_in_checkpoint_6_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint6")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint6")
+
 func _on_in_checkpoint_7_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint7")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint7")
+
 func _on_in_checkpoint_8_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint8")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint8")
+
 func _on_in_checkpoint_9_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint9")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint9")
+
 func _on_in_checkpoint_10_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint10")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint10")
+
 func _on_in_checkpoint_11_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint11")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint11")
+
 func _on_in_checkpoint_12_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint12")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint12")
+
 func _on_in_checkpoint_13_body_entered(_body: Node3D) -> void:
-	_on_body_entered($"../../Node3D/in_checkpoint13")
+	if _body == $".":
+		_on_body_entered($"../../Node3D/in_checkpoint13")

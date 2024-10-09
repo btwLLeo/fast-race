@@ -152,7 +152,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint0" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.980536, 0, 0.19634, 0, 1, 0, -0.19634, 0, 0.980536, 170.007, 5.85673, -49.4119)
+transform = Transform3D(-0.980615, 0, -0.195946, 0, 1, 0, 0.195946, 0, -0.980615, 170.007, 5.85673, -49.4119)
 metadata/start = true
 metadata/end = false
 
@@ -240,7 +240,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint8" type="Area3D" parent="Node3D"]
-transform = Transform3D(-0.0172778, 0, -0.999851, 0, 1, 0, 0.999851, 0, -0.0172778, -112.534, 5.85673, 0.579697)
+transform = Transform3D(0.0174524, 0, 0.999848, 0, 1, 0, -0.999848, 0, 0.0174524, -112.534, 5.85673, 0.579697)
 metadata/start = true
 metadata/end = false
 
@@ -251,7 +251,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint9" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.486824, 0, -0.873501, 0, 1, 0, 0.873501, 0, 0.486824, -68.4968, 5.85673, -56.2893)
+transform = Transform3D(-0.630676, 0, 0.776047, 0, 1, 0, -0.776047, 0, -0.630676, -68.4968, 5.85673, -56.2893)
 metadata/start = true
 metadata/end = false
 
@@ -262,7 +262,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint10" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.380312, 0, -0.924859, 0, 1, 0, 0.924859, 0, 0.380312, 58.816, 5.85673, -68.6341)
+transform = Transform3D(-0.382684, 0, 0.92388, 0, 1, 0, -0.92388, 0, -0.382684, 58.816, 5.85673, -68.6341)
 metadata/start = true
 metadata/end = false
 
@@ -284,7 +284,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint12" type="Area3D" parent="Node3D"]
-transform = Transform3D(0.631326, 0, -0.775518, 0, 1, 0, 0.775518, 0, 0.631326, 131.452, 5.85673, -39.3985)
+transform = Transform3D(-0.630676, 0, 0.776047, 0, 1, 0, -0.776047, 0, -0.630676, 131.452, 5.85673, -39.3985)
 metadata/start = true
 metadata/end = false
 
