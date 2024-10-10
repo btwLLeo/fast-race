@@ -177,3 +177,7 @@ func _on_in_checkpoint_12_body_entered(_body: Node3D) -> void:
 func _on_in_checkpoint_13_body_entered(_body: Node3D) -> void:
 	if _body == $".":
 		_on_body_entered($"../../Node3D/in_checkpoint13")
+
+
+func _on_flag_button_pressed() -> void:
+	go_to_last_checkpoint()

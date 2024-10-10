@@ -351,6 +351,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
+[connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc" method="_on_st_checkpoint_body_entered"]
