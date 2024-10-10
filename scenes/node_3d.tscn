@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=22 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://24kni2dg82tu" path="res://scenes/pausemenu.tscn" id="5_dk4xh"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="5_eck8b"]
 [ext_resource type="PackedScene" uid="uid://3ky71scxwxxw" path="res://scenes/npc.tscn" id="6_eyebx"]
+[ext_resource type="Texture2D" uid="uid://4gw0pa13n3eh" path="res://assets/flag.png" id="7_uig7i"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
 panorama = ExtResource("2_165mp")
@@ -80,6 +81,7 @@ shape = SubResource("ConcavePolygonShape3D_abdiw")
 script = ExtResource("5_eck8b")
 
 [node name="pausemenu" parent="HUD" instance=ExtResource("5_dk4xh")]
+scale = Vector2(1.00321, 1)
 
 [node name="speed" type="Label" parent="HUD"]
 modulate = Color(0, 0, 0, 1)
@@ -114,17 +116,30 @@ offset_right = 64.0
 offset_bottom = 23.0
 text = "00:00.00"
 
-[node name="pauseButton" type="TextureButton" parent="HUD"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -122.0
-offset_top = 24.0
-offset_right = 294.0
-offset_bottom = 440.0
+offset_left = -173.0
+offset_top = 32.0
+offset_right = 339.0
+offset_bottom = 972.0
 grow_horizontal = 0
-scale = Vector2(0.225, 0.225)
+scale = Vector2(0.3, 0.3)
+theme_override_constants/separation = 100
+
+[node name="pauseButton" type="TextureButton" parent="HUD/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("5_4f4yj")
+
+[node name="flagButton" type="TextureButton" parent="HUD/VBoxContainer"]
+self_modulate = Color(1, 0.4, 0.4, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_uig7i")
 
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.848, 0, 89.875)
@@ -322,7 +337,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
-[connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
+[connection signal="pressed" from="HUD/VBoxContainer/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/car" method="_on_en_checkpoint_body_entered"]

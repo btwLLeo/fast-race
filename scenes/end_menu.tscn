@@ -1,0 +1,156 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbuefv5kctu2a"]
+
+[ext_resource type="Texture2D" uid="uid://0jwcnhkbgdqu" path="res://assets/00000.png" id="1_x1ehk"]
+[ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="2_7eikf"]
+[ext_resource type="FontFile" uid="uid://b2i2ikvg8lweb" path="res://assets/RACESPACESTRIPE.otf" id="3_jtjhr"]
+
+[node name="endMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_x1ehk")
+expand_mode = 1
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -497.0
+offset_top = -181.0
+offset_right = 513.0
+offset_bottom = 266.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_right = 536.0
+offset_bottom = 181.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="position_label" type="Label" parent="Panel/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_7eikf")
+theme_override_font_sizes/font_size = 30
+text = "your position :"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="position" type="Label" parent="Panel/HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_jtjhr")
+theme_override_font_sizes/font_size = 150
+text = "1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -27.5
+offset_right = 550.0
+offset_bottom = 151.5
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="time_label" type="Label" parent="Panel/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_7eikf")
+theme_override_font_sizes/font_size = 30
+text = "your time :"
+
+[node name="time" type="Label" parent="Panel/HBoxContainer4"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_jtjhr")
+theme_override_font_sizes/font_size = 50
+text = "00.00.00"
+
+[node name="ranking_label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -374.0
+offset_top = -165.5
+offset_right = -80.0
+offset_bottom = -98.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7eikf")
+theme_override_font_sizes/font_size = 30
+text = "Classifica :"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -662.0
+offset_top = -61.0
+offset_right = -6.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 50
+
+[node name="btn1" type="Button" parent="Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_7eikf")
+theme_override_font_sizes/font_size = 44
+text = "PLAY AGAIN"
+
+[node name="btn2" type="Button" parent="Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_7eikf")
+theme_override_font_sizes/font_size = 44
+text = "BACK TO MENU"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -569.0
+offset_top = 11.0
+offset_right = -2.0
+offset_bottom = 135.0
+grow_horizontal = 0
+theme_override_colors/font_shadow_color = Color(0.968423, 0.160806, 0.156002, 1)
+theme_override_constants/shadow_outline_size = 30
+theme_override_fonts/font = ExtResource("3_jtjhr")
+theme_override_font_sizes/font_size = 90
+text = "FAST RACE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Panel/HBoxContainer/btn1" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Panel/HBoxContainer/btn2" to="." method="_on_start_button_pressed"]

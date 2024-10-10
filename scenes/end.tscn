@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnycpxiax50co"]
+
+[ext_resource type="PackedScene" uid="uid://bbuefv5kctu2a" path="res://scenes/end_menu.tscn" id="1_wmcai"]
+
+[node name="main" type="Node"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="endMenu" parent="CanvasLayer" instance=ExtResource("1_wmcai")]
