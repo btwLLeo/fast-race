@@ -313,7 +313,7 @@ shape = SubResource("BoxShape3D_pft3f")
 mesh = SubResource("BoxMesh_tvn3l")
 
 [node name="in_checkpoint12" type="Area3D" parent="Node3D"]
-transform = Transform3D(-0.630676, 0, 0.776047, 0, 1, 0, -0.776047, 0, -0.630676, 131.452, 5.85673, -39.3985)
+transform = Transform3D(0.630676, 0, -0.776047, 0, 1, 0, 0.776047, 0, 0.630676, 131.452, 5.85673, -39.3985)
 metadata/start = true
 metadata/end = false
 

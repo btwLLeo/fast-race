@@ -16,7 +16,7 @@ var can_move = true
 var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 
 var last = -1
-var tot_laps = 2
+var tot_laps = 1
 var laps_done = 0
 
 @onready var raycast = $RayCast3D

@@ -30,8 +30,14 @@ func ordinal_position(n: int) -> String:
 func _process(delta: float) -> void:
 	cars.sort_custom(sort_pos)
 	$posizione.text = ordinal_position(cars.find($"../Path3D/car") + 1)
-	if(st && !en):
+	if st && !en:
 		time += delta
+	if en:
+		Global.classifica = classifica
+		Global.tempo = $timer.text
+		Global.posizione = $posizione.text
+		Global.p1 = cars.find($"../Path3D/car")
+		get_tree().change_scene_to_file("res://scenes/end_menu.tscn")
 	var mi = int(time / 60)
 	var sec = int(time) % 60
 	var milli = int((time - int(time)) * 1000)

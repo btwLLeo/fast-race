@@ -77,6 +77,9 @@ func _on_body_entered(body: Node) -> void:
 func go_to_last_checkpoint() -> void:
 	position = get_node("../../Node3D/in_checkpoint" + str(last)).position
 	position.y = py 
+	var progress = path.curve.get_closest_offset(position)
+	follow.progress = progress
+	pro = laps_done * path.curve.get_baked_length() + progress
 
 func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
 	if _body == $".":
