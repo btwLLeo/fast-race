@@ -32,6 +32,7 @@ texture = ExtResource("2_r7shb")
 expand_mode = 1
 
 [node name="Title" type="Label" parent="CanvasLayer/MainMenu"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.168403
@@ -51,6 +52,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MainContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -88,7 +90,6 @@ text = "EXIT
 
 [node name="OptionContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu"]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 1
 anchors_preset = 8
@@ -109,10 +110,69 @@ layout_mode = 2
 tab_alignment = 1
 current_tab = 0
 
-[node name="Video" type="TabBar" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer"]
-custom_minimum_size = Vector2(0, 20)
+[node name="Game" type="TabBar" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer"]
 layout_mode = 2
 metadata/_tab_index = 0
+
+[node name="level_label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+offset_left = 82.0
+offset_top = 42.0
+offset_right = 173.0
+offset_bottom = 68.0
+text = "Level"
+
+[node name="level_Optionbutton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+offset_left = 26.0
+offset_top = 72.5
+offset_right = 210.0
+offset_bottom = 103.5
+item_count = 10
+popup/item_0/text = "640x480"
+popup/item_1/text = "800x600"
+popup/item_1/id = 1
+popup/item_2/text = "1024x768"
+popup/item_2/id = 2
+popup/item_3/text = "1280x720"
+popup/item_3/id = 3
+popup/item_4/text = "1366x768"
+popup/item_4/id = 4
+popup/item_5/text = "1600x900"
+popup/item_5/id = 5
+popup/item_6/text = "1920x1080"
+popup/item_6/id = 6
+popup/item_7/text = "2560x1440"
+popup/item_7/id = 7
+popup/item_8/text = "3840x2160"
+popup/item_8/id = 8
+popup/item_9/text = "7680x4320"
+popup/item_9/id = 9
+
+[node name="enemies_label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+offset_left = 276.0
+offset_top = 42.5
+offset_right = 442.0
+offset_bottom = 68.5
+text = "Enemies:"
+
+[node name="enemies_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+offset_left = 276.0
+offset_top = 73.5
+offset_right = 460.0
+offset_bottom = 105.5
+item_count = 4
+popup/item_0/text = "off"
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "Adaptative"
+popup/item_2/id = 2
+popup/item_3/text = "MailBox"
+popup/item_3/id = 3
+
+[node name="Video" type="TabBar" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+metadata/_tab_index = 1
 
 [node name="General_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video"]
 layout_mode = 0
@@ -214,7 +274,7 @@ text = " Low  	   medium          high 	    very high      ultra"
 visible = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-metadata/_tab_index = 1
+metadata/_tab_index = 2
 
 [node name="General_Label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Sound"]
 layout_mode = 0
