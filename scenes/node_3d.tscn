@@ -351,6 +351,12 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
+[node name="npc2" parent="Path3D" instance=ExtResource("6_eyebx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
+
+[node name="npc3" parent="Path3D" instance=ExtResource("6_eyebx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
+
 [connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]
@@ -387,3 +393,5 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.3974
 [connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/npc" method="_on_in_checkpoint_13_body_entered"]
 [connection signal="body_entered" from="Path3D/car" to="Path3D/car" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/npc" to="Path3D/npc" method="_on_body_entered"]
+[connection signal="body_entered" from="Path3D/npc2" to="Path3D/npc2" method="_on_body_entered"]
+[connection signal="body_entered" from="Path3D/npc3" to="Path3D/npc3" method="_on_body_entered"]

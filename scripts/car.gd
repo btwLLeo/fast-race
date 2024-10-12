@@ -2,6 +2,8 @@ extends VehicleBody3D
 
 var max_rpm = 4000.0
 var max_torque = 45
+@onready var in_yaw = Input.get_gravity().y * (PI / 4) / 9.81
+var yaw = 0
 var roll = 0
 var pitch = 0
 var downforce_coefficient = 10.0
@@ -18,6 +20,7 @@ var check = [false, false, false, false, false, false, false, false, false, fals
 var last = -1
 var tot_laps = 1
 var laps_done = 0
+var progress = 0.0
 
 @onready var raycast = $RayCast3D
 @onready var giu = $RayCast3D2
@@ -31,6 +34,7 @@ var traction = 1
 var dead_zone = 0.3
 
 func _physics_process(delta: float) -> void:
+	progress = $"..".curve.get_closest_offset(position)
 	if Input.get_action_strength("freno"):
 		go_to_last_checkpoint()
 	if raycast.is_colliding():
@@ -48,6 +52,7 @@ func _physics_process(delta: float) -> void:
 		var downforce = clamp(downforce_coefficient * speed * speed, 0, max_downforce)
 		apply_central_force(Vector3(0, -downforce, 0))
 		var gyro_data = Input.get_gravity()
+		yaw = gyro_data.y * (PI / 4) / 9.81 - in_yaw
 		roll = gyro_data.x * (-PI/4) / 9.81
 		pitch = gyro_data.z * -1.0 / 9.81
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
@@ -61,6 +66,9 @@ func _physics_process(delta: float) -> void:
 				pitch = 0
 			acceleration = max(-2, min(2, pitch)) * 100
 		rpm = $back_left.get_rpm()
+		
+		if Global.can_yaw and yaw:
+			$Camera3D.rotation.y = yaw
 		
 		if acceleration * sign(rpm) > 0:
 			rpm = $back_left.get_rpm()
@@ -113,6 +121,7 @@ func go_to_last_checkpoint() -> void:
 	$back_left.engine_force = 0
 	$back_right.engine_force = 0
 	position.y = py 
+	progress = $"..".curve.get_closest_offset(position) + laps_done * $"..".curve.get_baked_length()
 
 func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
 	if _body == $".":

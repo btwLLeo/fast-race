@@ -73,6 +73,7 @@ func _load_settings():
 		%SFX_HScrollBar.value = audio.z
 		%Vsync_OptionButton.select(vsync)
 		%Preset_HSlider.value = mesh_lod * 10 - 1
+		Global.lod = mesh_lod
 
 
 

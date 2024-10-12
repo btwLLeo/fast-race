@@ -20,7 +20,7 @@ var max_rpm = 4000
 var max_torque = 30
 
 var laps_done = 0
-var pro = 0.0
+var progress = 0.0
 
 var last = 1
 @onready var py = position.y
@@ -57,8 +57,7 @@ func _physics_process(delta: float) -> void:
 		steering = 0
 	var acceleration = (1 - (speed / msped)) * 70
 	follow.progress += speed * delta
-	pro += speed * delta
-	laps_done = floor(pro / path.curve.get_baked_length())
+	progress += speed * delta
 	if $RayCast3D2.is_colliding() and $RayCast3D2.get_collider().name != "grass":
 		go_to_last_checkpoint()
 	var rpm = $back_left.get_rpm()
@@ -72,14 +71,21 @@ func _on_body_entered(body: Node) -> void:
 		var last_num = int(num_str)
 		last = last_num
 	if body.name == "en_checkpoint":
-		last = 0
+		laps_done += 1
+		last = -1
 
 func go_to_last_checkpoint() -> void:
-	position = get_node("../../Node3D/in_checkpoint" + str(last)).position
+	if last != -1:
+		position = get_node("../../Node3D/in_checkpoint" + str(last)).position
+		rotation.y = get_node("../../Node3D/in_checkpoint" + str(last)).rotation.y
+	else:
+		position = get_node("../../Node3D/st_checkpoint").position
+		rotation.y = get_node("../../Node3D/st_checkpoint").rotation.y
+	linear_velocity = Vector3.ZERO
+	$back_left.engine_force = 0
+	$back_right.engine_force = 0
 	position.y = py 
-	var progress = path.curve.get_closest_offset(position)
-	follow.progress = progress
-	pro = laps_done * path.curve.get_baked_length() + progress
+	progress = $"..".curve.get_closest_offset(position) + laps_done * $"..".curve.get_baked_length()
 
 func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
 	if _body == $".":

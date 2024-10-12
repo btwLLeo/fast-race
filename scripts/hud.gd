@@ -5,16 +5,26 @@ var st = false
 var en = false
 @onready var cars = [
 	$"../Path3D/car",
-	$"../Path3D/npc"
+	$"../Path3D/npc",
+	$"../Path3D/npc2",
+	$"../Path3D/npc3"
 ]
 var classifica = []
 @onready var path: Path3D = $"../Path3D"
 @onready var path_follow_3d: PathFollow3D = $"../Path3D/PathFollow3D"
 
 func sort_pos(a, b) -> bool:
-	return a.laps_done + path.curve.get_closest_offset(a.position) > b.laps_done + path.curve.get_closest_offset(b.position)
+	return a.progress > b.progress
 
 func _ready() -> void:
+	for x in cars:
+		x.set_process(false)
+		x.visible = false
+	for i in range(Global.n_enemies +  1):
+		cars[i].set_process(true)
+		cars[i].visible = true
+	for i in range(Global.n_enemies + 1, len(cars)):
+		cars[i].position.y = -100
 	classifica.resize(len(cars))
 	classifica.fill(0)
 
@@ -29,7 +39,7 @@ func ordinal_position(n: int) -> String:
 
 func _process(delta: float) -> void:
 	cars.sort_custom(sort_pos)
-	$posizione.text = ordinal_position(cars.find($"../Path3D/car") + 1)
+	$posizione.text = ordinal_position(min(Global.n_enemies, cars.find($"../Path3D/car")) + 1)
 	if st && !en:
 		time += delta
 	if en:
@@ -37,6 +47,7 @@ func _process(delta: float) -> void:
 		Global.tempo = $timer.text
 		Global.posizione = $posizione.text
 		Global.p1 = cars.find($"../Path3D/car")
+		print(Global.p1, " ", Global.posizione)
 		get_tree().change_scene_to_file("res://scenes/end_menu.tscn")
 	var mi = int(time / 60)
 	var sec = int(time) % 60
