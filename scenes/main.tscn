@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bde8uhyshutmo"]
+[gd_scene load_steps=9 format=3 uid="uid://bde8uhyshutmo"]
 
 [ext_resource type="Script" path="res://scripts/menu_controller.gd" id="1_8qy3u"]
+[ext_resource type="AudioStream" uid="uid://c822nrf4x62y1" path="res://audio/metal-blues-120-bpm-full-15518.mp3" id="2_8m787"]
 [ext_resource type="Texture2D" uid="uid://0jwcnhkbgdqu" path="res://assets/00000.png" id="2_r7shb"]
+[ext_resource type="AudioStream" uid="uid://4n3jmjgf7ex" path="res://audio/click-button-140881.mp3" id="2_ujj1y"]
 [ext_resource type="FontFile" uid="uid://b2i2ikvg8lweb" path="res://assets/RACESPACESTRIPE.otf" id="3_6tevt"]
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="4_e5qxo"]
 [ext_resource type="LabelSettings" uid="uid://1oyxx8ys1m6d" path="res://assets/font.res" id="5_e7vei"]
@@ -20,6 +22,16 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 script = ExtResource("1_8qy3u")
+
+[node name="click" type="AudioStreamPlayer" parent="CanvasLayer/MainMenu"]
+stream = ExtResource("2_ujj1y")
+volume_db = -0.205
+pitch_scale = 0.95
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/MainMenu"]
+stream = ExtResource("2_8m787")
+volume_db = -4.077
+pitch_scale = 1.1
 
 [node name="Bg" type="TextureRect" parent="CanvasLayer/MainMenu"]
 layout_mode = 1

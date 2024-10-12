@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://24kni2dg82tu"]
 
-[ext_resource type="Script" path="res://scenes/pause_menu.gd" id="1_3y1ly"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_3y1ly"]
 [ext_resource type="Shader" path="res://assets/pause_menu.gdshader" id="1_6f0km"]
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="2_og4bi"]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=25 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -7,9 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://ccyjswq16c8d5" path="res://scenes/car.tscn" id="5_8tj52"]
 [ext_resource type="PackedScene" uid="uid://24kni2dg82tu" path="res://scenes/pausemenu.tscn" id="5_dk4xh"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="5_eck8b"]
+[ext_resource type="AudioStream" uid="uid://4n3jmjgf7ex" path="res://audio/click-button-140881.mp3" id="6_a2i14"]
 [ext_resource type="PackedScene" uid="uid://3ky71scxwxxw" path="res://scenes/npc.tscn" id="6_eyebx"]
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="6_o02al"]
 [ext_resource type="Texture2D" uid="uid://4gw0pa13n3eh" path="res://assets/flag.png" id="7_uig7i"]
+[ext_resource type="PackedScene" uid="uid://c8n6wsq13aitx" path="res://scenes/speedometer.tscn" id="9_53t5c"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
 panorama = ExtResource("2_165mp")
@@ -84,8 +86,12 @@ script = ExtResource("5_eck8b")
 [node name="pausemenu" parent="HUD" instance=ExtResource("5_dk4xh")]
 scale = Vector2(1.00321, 1)
 
+[node name="click" type="AudioStreamPlayer" parent="HUD/pausemenu"]
+stream = ExtResource("6_a2i14")
+volume_db = -0.205
+pitch_scale = 0.95
+
 [node name="speed" type="Label" parent="HUD"]
-modulate = Color(0, 0, 0, 1)
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -99,7 +105,7 @@ grow_vertical = 0
 size_flags_horizontal = 8
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 30
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -116,9 +122,9 @@ theme_override_font_sizes/font_size = 40
 text = "10th"
 
 [node name="timer" type="Label" parent="HUD"]
-modulate = Color(0, 0, 0, 1)
 offset_right = 64.0
 offset_bottom = 23.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_o02al")
 theme_override_font_sizes/font_size = 50
 text = "00:00.00"
@@ -154,6 +160,12 @@ scale = Vector2(0.3, 0.3)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_normal = ExtResource("5_4f4yj")
+
+[node name="Speedometer" parent="HUD" instance=ExtResource("9_53t5c")]
+position = Vector2(329, 474)
+rotation = 0.18326
+scale = Vector2(0.18, 0.18)
+skew = 0.148353
 
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.848, 0, 89.875)

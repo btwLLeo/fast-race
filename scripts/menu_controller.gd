@@ -94,22 +94,26 @@ func _save_settings() -> void:
 func _ready():
 	_load_settings()
 	resolution_option_button.select(_check_resolution(display_resolution))
+	$AudioStreamPlayer.play()
 
 
 func _on_start_button_pressed():
 	_save_settings()
 	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
+	$click.play()
 
 
 func _on_option_button_pressed():
 	option_container.visible = true
 	main_container.visible = false
 	title.visible = false
+	$click.play()
 
 
 func _on_exit_button_pressed():
 	_save_settings()
 	get_tree().quit()
+	$click.play()
 
 
 # -- VIDEO TAB --
@@ -117,6 +121,7 @@ func _on_exit_button_pressed():
 
 func _on_resolution_optionbutton_item_selected(index):
 	get_window().size = _get_resolution(index)
+	$click.play()
 
 
 func _on_window_mode_optionbutton_item_selected(_index):
@@ -126,7 +131,7 @@ func _on_window_mode_optionbutton_item_selected(_index):
 func _on_preset_h_slider_value_changed(value):
 	mesh_lod = (value + 1) / 10
 	get_tree().root.mesh_lod_threshold = mesh_lod
-
+	$click.play()
 
 # -- audio TAB --
 
@@ -150,6 +155,7 @@ func _on_return_button_pressed():
 	main_container.visible = true
 	option_container.visible = false
 	title.visible = true
+	$click.play()
 
 
 func _on_apply_button_pressed():
@@ -157,8 +163,10 @@ func _on_apply_button_pressed():
 	option_container.visible = false
 	title.visible = true
 	_save_settings()
+	$click.play()
 
 
 func _on_vsync_option_button_item_selected(index):
 	# check the documentation about vsync : https://docs.godotengine.org/en/stable/classes/class_displayserver.html#enum-displayserver-vsyncmode
 	vsync = index
+	$click.play()

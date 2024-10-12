@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bhd8dwf8s65"]
+[gd_scene load_steps=6 format=3 uid="uid://bhd8dwf8s65"]
 
-[ext_resource type="Script" path="res://scenes/end_menu.gd" id="1_0wpuo"]
+[ext_resource type="Script" path="res://scripts/end_menu.gd" id="1_0wpuo"]
 [ext_resource type="Texture2D" uid="uid://0jwcnhkbgdqu" path="res://assets/00000.png" id="1_x1ehk"]
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="2_7eikf"]
 [ext_resource type="FontFile" uid="uid://b2i2ikvg8lweb" path="res://assets/RACESPACESTRIPE.otf" id="3_jtjhr"]
+[ext_resource type="AudioStream" uid="uid://c822nrf4x62y1" path="res://audio/metal-blues-120-bpm-full-15518.mp3" id="5_71ryp"]
 
 [node name="endMenu" type="Control"]
 layout_mode = 3
@@ -153,6 +154,11 @@ theme_override_font_sizes/font_size = 90
 text = "FAST RACE"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_71ryp")
+volume_db = -4.077
+pitch_scale = 1.1
 
 [connection signal="pressed" from="Panel/HBoxContainer/btn1" to="." method="_on_btn_1_pressed"]
 [connection signal="pressed" from="Panel/HBoxContainer/btn2" to="." method="_on_btn_2_pressed"]
