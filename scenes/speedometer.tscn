@@ -12,6 +12,7 @@ position = Vector2(613, 336)
 texture = ExtResource("2_4eqf8")
 
 [node name="barra" type="Sprite2D" parent="."]
-position = Vector2(613, 398)
+position = Vector2(613, 336)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_pv38f")
+offset = Vector2(0, 84)

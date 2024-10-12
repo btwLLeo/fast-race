@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=27 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -12,6 +12,8 @@
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="6_o02al"]
 [ext_resource type="Texture2D" uid="uid://4gw0pa13n3eh" path="res://assets/flag.png" id="7_uig7i"]
 [ext_resource type="PackedScene" uid="uid://c8n6wsq13aitx" path="res://scenes/speedometer.tscn" id="9_53t5c"]
+[ext_resource type="AudioStream" uid="uid://b4jdmjjgod2ji" path="res://audio/off.wav" id="12_nwcpx"]
+[ext_resource type="AudioStream" uid="uid://ce1i0mksh0owp" path="res://audio/on.wav" id="13_vgq4g"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
 panorama = ExtResource("2_165mp")
@@ -84,6 +86,8 @@ shape = SubResource("ConcavePolygonShape3D_abdiw")
 script = ExtResource("5_eck8b")
 
 [node name="pausemenu" parent="HUD" instance=ExtResource("5_dk4xh")]
+offset_left = -1.0
+offset_right = -1.0
 scale = Vector2(1.00321, 1)
 
 [node name="click" type="AudioStreamPlayer" parent="HUD/pausemenu"]
@@ -359,6 +363,12 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.9937
 
 [node name="Camera3D" type="Camera3D" parent="Path3D/car"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 0.885, -0.011)
+
+[node name="Off" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("12_nwcpx")
+
+[node name="On" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("13_vgq4g")
 
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)

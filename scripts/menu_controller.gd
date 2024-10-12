@@ -22,7 +22,8 @@ var mesh_lod = 1.1
 @onready var option_container = get_node("%OptionContainer")
 @onready var main_container = get_node("%MainContainer")
 @onready var title = get_node("Title")
-
+var max_volume_music = -4.077
+var max_volume_click = -0.205
 
 func _get_resolution(index) -> Vector2i:
 	var resolution_arr = resolution_option_button.get_item_text(index).split("x")
@@ -49,6 +50,10 @@ func _first_time() -> void:
 	settings_file.set_value("audio", "General", audio.x)
 	settings_file.set_value("audio", "Music", audio.y)
 	settings_file.set_value("audio", "SFX", audio.z)
+	
+	Global.lod = mesh_lod
+	Global.audio = audio
+	Global.vsync = vsync
 
 	settings_file.save(OS.get_user_data_dir() + "/settings.cfg")
 
@@ -74,6 +79,8 @@ func _load_settings():
 		%Vsync_OptionButton.select(vsync)
 		%Preset_HSlider.value = mesh_lod * 10 - 1
 		Global.lod = mesh_lod
+		Global.audio = audio
+		Global.vsync = vsync
 
 
 
@@ -95,12 +102,13 @@ func _ready():
 	_load_settings()
 	resolution_option_button.select(_check_resolution(display_resolution))
 	$AudioStreamPlayer.play()
+	
 
 
 func _on_start_button_pressed():
 	_save_settings()
-	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
 	$click.play()
+	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
 
 
 func _on_option_button_pressed():
@@ -112,8 +120,8 @@ func _on_option_button_pressed():
 
 func _on_exit_button_pressed():
 	_save_settings()
-	get_tree().quit()
 	$click.play()
+	get_tree().quit()
 
 
 # -- VIDEO TAB --
@@ -131,6 +139,7 @@ func _on_window_mode_optionbutton_item_selected(_index):
 func _on_preset_h_slider_value_changed(value):
 	mesh_lod = (value + 1) / 10
 	get_tree().root.mesh_lod_threshold = mesh_lod
+	Global.lod = mesh_lod
 	$click.play()
 
 # -- audio TAB --
@@ -138,15 +147,20 @@ func _on_preset_h_slider_value_changed(value):
 
 func _on_general_h_scroll_bar_value_changed(value):
 	audio.x = value
+	Global.audio = audio
+	$click.volume_db = lerp(-80.0, max_volume_click, audio.x * audio.z / 10000.0)
+	$AudioStreamPlayer.volume_db = lerp(-80.0, max_volume_music, audio.x * audio.y / 10000.0)
 
 
 func _on_music_h_scroll_bar_value_changed(value):
 	audio.y = value
-
+	Global.audio = audio
+	$AudioStreamPlayer.volume_db = lerp(-80.0, max_volume_music, audio.x * audio.y / 10000.0)
 
 func _on_sfx_h_scroll_bar_value_changed(value):
 	audio.z = value
-
+	Global.audio = audio
+	$click.volume_db = lerp(-80.0, max_volume_click, audio.x * audio.z / 10000.0)
 
 # -- Save and Exit buttons
 

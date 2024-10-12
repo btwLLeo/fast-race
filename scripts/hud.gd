@@ -3,11 +3,13 @@ extends CanvasLayer
 var time = 0.0
 var st = false
 var en = false
-@onready var cars = [
+@onready var all_cars = [
 	$"../Path3D/car",
 	$"../Path3D/npc",
 	$"../Path3D/npc2",
 	$"../Path3D/npc3"
+]
+@onready var cars = [
 ]
 var classifica = []
 @onready var path: Path3D = $"../Path3D"
@@ -17,14 +19,15 @@ func sort_pos(a, b) -> bool:
 	return a.progress > b.progress
 
 func _ready() -> void:
-	for x in cars:
-		x.set_process(false)
-		x.visible = false
-	for i in range(Global.n_enemies +  1):
-		cars[i].set_process(true)
-		cars[i].visible = true
-	for i in range(Global.n_enemies + 1, len(cars)):
-		cars[i].position.y = -100
+	$Speedometer.position.x = (get_window().size.x / 1280.0) * 379
+	$Speedometer.position.y = (get_window().size.y / 720.0) * 510
+	$Speedometer.scale.x = (get_window().size.x / 1280.0) * 0.22
+	$Speedometer.scale.y = (get_window().size.y / 720.0) * 0.22
+	for i in range(Global.n_enemies + 1, len(all_cars)):
+		all_cars[i].position.y = -100
+		all_cars[i].set_process(false)
+	for i in range(Global.n_enemies + 1):
+		cars.append(all_cars[i])
 	classifica.resize(len(cars))
 	classifica.fill(0)
 
@@ -43,6 +46,9 @@ func _process(delta: float) -> void:
 	if st && !en:
 		time += delta
 	if en:
+		for x in cars:
+			print(x.name)
+			print(x.progress)
 		Global.classifica = classifica
 		Global.tempo = $timer.text
 		Global.posizione = $posizione.text

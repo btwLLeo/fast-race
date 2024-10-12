@@ -40,6 +40,7 @@ func _physics_process(delta: float) -> void:
 	var y1 = p.z
 	
 	var prog = path.curve.get_closest_offset(position)
+	progress = prog + laps_done * path.curve.get_baked_length()
 	
 	var p1 = path.curve.sample_baked(prog, true)
 	var p2 = path.curve.sample_baked(prog + delta, true)
@@ -56,8 +57,6 @@ func _physics_process(delta: float) -> void:
 	if abs(steering) < 0.26:
 		steering = 0
 	var acceleration = (1 - (speed / msped)) * 70
-	follow.progress += speed * delta
-	progress += speed * delta
 	if $RayCast3D2.is_colliding() and $RayCast3D2.get_collider().name != "grass":
 		go_to_last_checkpoint()
 	var rpm = $back_left.get_rpm()
@@ -70,7 +69,7 @@ func _on_body_entered(body: Node) -> void:
 		var num_str = body.name.replace("in_checkpoint", "")
 		var last_num = int(num_str)
 		last = last_num
-	if body.name == "en_checkpoint":
+	if body.name == "en_checkpoint" and $"../../HUD".st:
 		laps_done += 1
 		last = -1
 

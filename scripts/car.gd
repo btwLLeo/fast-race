@@ -33,8 +33,14 @@ var traction = 1
 
 var dead_zone = 0.3
 
+func _ready() -> void:
+	$Off.play()
+	$On.play()
+	$Off.stream_paused = true
+	$On.stream_paused = true
+
 func _physics_process(delta: float) -> void:
-	progress = $"..".curve.get_closest_offset(position)
+	progress = $"..".curve.get_closest_offset(position) + laps_done * $"..".curve.get_baked_length()
 	if Input.get_action_strength("freno"):
 		go_to_last_checkpoint()
 	if raycast.is_colliding():
@@ -49,6 +55,9 @@ func _physics_process(delta: float) -> void:
 	if(can_move):
 		var velocity = linear_velocity
 		var speed = velocity.length()
+		$On.pitch_scale = lerp(1, 4, speed / max_speed) 
+		$Off.pitch_scale = lerp(0.5, 3.5, speed / max_speed)
+		Global.speed = speed
 		var downforce = clamp(downforce_coefficient * speed * speed, 0, max_downforce)
 		apply_central_force(Vector3(0, -downforce, 0))
 		var gyro_data = Input.get_gravity()
@@ -75,6 +84,8 @@ func _physics_process(delta: float) -> void:
 			$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
 			rpm = $back_right.get_rpm()
 			$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm) * traction
+			$On.stream_paused = false
+			$Off.stream_paused = true
 		else:
 			$back_left.engine_force = 0
 			$back_right.engine_force = 0
@@ -82,6 +93,8 @@ func _physics_process(delta: float) -> void:
 			$back_right.brake = abs(acceleration) * traction
 			$front_left.brake = abs(acceleration) * traction
 			$front_left2.brake = abs(acceleration) * traction
+			$On.stream_paused = true
+			$Off.stream_paused = false
 	
 
 func apply_force_and_flip():

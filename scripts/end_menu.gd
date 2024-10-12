@@ -13,11 +13,11 @@ func _ready() -> void:
 
 
 func _on_btn_1_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
 	$click.play()
+	get_tree().change_scene_to_file("res://scenes/node_3d.tscn")
 	
 
 
 func _on_btn_2_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
 	$click.play()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
