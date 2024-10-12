@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dv2wv0vaapjfu"]
+
+[ext_resource type="Script" path="res://scenes/start.gd" id="1_vxqxn"]
+[ext_resource type="FontFile" uid="uid://b2i2ikvg8lweb" path="res://assets/RACESPACESTRIPE.otf" id="2_3031i"]
+[ext_resource type="AudioStream" uid="uid://hrvcm84jx7gj" path="res://audio/Mario Kart Race Start - Sound Effect (HD).mp3" id="3_6sqyr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixp5v"]
+metallic = 1.0
+metallic_specular = 0.3
+emission_enabled = true
+emission = Color(0.876036, 0.0118337, 4.81307e-07, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="TextMesh" id="TextMesh_wbons"]
+text = "Go!"
+font = ExtResource("2_3031i")
+font_size = 30
+
+[node name="Start" type="Node3D"]
+script = ExtResource("1_vxqxn")
+
+[node name="3" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ixp5v")
+mesh = SubResource("TextMesh_wbons")
+
+[node name="2" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ixp5v")
+mesh = SubResource("TextMesh_wbons")
+
+[node name="1" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ixp5v")
+mesh = SubResource("TextMesh_wbons")
+
+[node name="go" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ixp5v")
+mesh = SubResource("TextMesh_wbons")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6sqyr")
