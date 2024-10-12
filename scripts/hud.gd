@@ -30,6 +30,11 @@ func _ready() -> void:
 		cars.append(all_cars[i])
 	classifica.resize(len(cars))
 	classifica.fill(0)
+	$"../Path3D/car".can_move = false
+	$"../Path3D/npc".can_move = false
+	$"../Path3D/npc2".can_move = false
+	$"../Path3D/npc3".can_move = false
+	Global.go = false
 
 func ordinal_position(n: int) -> String:
 	if n % 10 == 1 and n % 100 != 11:
@@ -41,9 +46,14 @@ func ordinal_position(n: int) -> String:
 	return str(n) + "th"
 
 func _process(delta: float) -> void:
+	st = Global.go
 	cars.sort_custom(sort_pos)
 	$posizione.text = ordinal_position(min(Global.n_enemies, cars.find($"../Path3D/car")) + 1)
 	if st && !en:
+		$"../Path3D/car".can_move = true
+		$"../Path3D/npc".can_move = true
+		$"../Path3D/npc2".can_move = true
+		$"../Path3D/npc3".can_move = true
 		time += delta
 	if en:
 		for x in cars:

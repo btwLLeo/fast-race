@@ -19,7 +19,7 @@ var max_speed = 60.0
 var max_rpm = 4000
 var max_torque = 30
 
-var laps_done = 0
+var laps_done = -1
 var progress = 0.0
 
 var last = 1
@@ -27,42 +27,45 @@ var last = 1
 
 var dead_zone = 0.28
 
+var can_move = false
+
 func _ready() -> void:
 	follow.h_offset = randf_range(-0.5, 0.5)
 	max_torque = randf_range(30.0, 50.0)
 	max_speed = randf_range(60.0, 80.0)
 
 func _physics_process(delta: float) -> void:
-	var x = position.x if !is_nan(position.x) else 0.0
-	var y = position.z if !is_nan(position.z) else 0.0
-	var p = path.curve.get_closest_point(position)
-	var x1 = p.x
-	var y1 = p.z
-	
-	var prog = path.curve.get_closest_offset(position)
-	progress = prog + laps_done * path.curve.get_baked_length()
-	
-	var p1 = path.curve.sample_baked(prog, true)
-	var p2 = path.curve.sample_baked(prog + delta, true)
-	
-	var tangent = (p2 - p1).normalized()
-	
-	var l = calculate_steering_angle(Vector2(x, y), Vector2(x1, y1), Vector2(tangent.x, tangent.z) * linear_velocity.length(), Vector2(linear_velocity.x, linear_velocity.z))
-	
-	var msped = 1 - abs(l * 0.175) / max_steering_angle
-	msped *= max_speed
-	var speed = linear_velocity.length() if abs(linear_velocity.length()) > 0 else 1.0
-	var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
-	steering = atan(2.448 * tan(l / 2) / (speed / max_speed)) * 0.175
-	if abs(steering) < 0.26:
-		steering = 0
-	var acceleration = (1 - (speed / msped)) * 70
-	if $RayCast3D2.is_colliding() and $RayCast3D2.get_collider().name != "grass":
-		go_to_last_checkpoint()
-	var rpm = $back_left.get_rpm()
-	$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
-	rpm = $back_right.get_rpm()
-	$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
+	if can_move:
+		var x = position.x if !is_nan(position.x) else 0.0
+		var y = position.z if !is_nan(position.z) else 0.0
+		var p = path.curve.get_closest_point(position)
+		var x1 = p.x
+		var y1 = p.z
+		
+		var prog = path.curve.get_closest_offset(position)
+		progress = prog + laps_done * path.curve.get_baked_length()
+		
+		var p1 = path.curve.sample_baked(prog, true)
+		var p2 = path.curve.sample_baked(prog + delta, true)
+		
+		var tangent = (p2 - p1).normalized()
+		
+		var l = calculate_steering_angle(Vector2(x, y), Vector2(x1, y1), Vector2(tangent.x, tangent.z) * linear_velocity.length(), Vector2(linear_velocity.x, linear_velocity.z))
+		
+		var msped = 1 - abs(l * 0.175) / max_steering_angle
+		msped *= max_speed
+		var speed = linear_velocity.length() if abs(linear_velocity.length()) > 0 else 1.0
+		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
+		steering = atan(2.448 * tan(l / 2) / (speed / max_speed)) * 0.175
+		if abs(steering) < 0.26:
+			steering = 0
+		var acceleration = (1 - (speed / msped)) * 70
+		if $RayCast3D2.is_colliding() and $RayCast3D2.get_collider().name != "grass":
+			go_to_last_checkpoint()
+		var rpm = $back_left.get_rpm()
+		$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
+		rpm = $back_right.get_rpm()
+		$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
 
 func _on_body_entered(body: Node) -> void:
 	if body.name.begins_with("in_checkpoint"):

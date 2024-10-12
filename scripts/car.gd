@@ -13,7 +13,7 @@ var max_speed = 60.0
 var max_steering_angle = PI / 4
 var min_steering_angle = PI / 16
 
-var can_move = true
+var can_move = false
 
 var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 
@@ -106,7 +106,6 @@ func apply_force_and_flip():
 func _on_body_entered(body: Node) -> void:
 	if body.name == "st_checkpoint":
 		check[0] = true
-		$"../../HUD".st = true
 	if body.name == "in_checkpoint" + str(last + 1):
 		check[last] = true
 		last += 1

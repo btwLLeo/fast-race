@@ -13,6 +13,7 @@ var max_speed = 60.0
 var speed = 0.0
 var audio: Vector3 = Vector3(70.0, 70.0, 70.0)
 var vsync = 0
+var go = false
 
 func make_classifica():
 	var nomi = ["Rares", "Miriam", "Luca", "Giulia", "Marco", "Sofia", "Andrea", "Chiara", "Matteo", "Elena", "Francesco", "Valentina", "Alessandro", "Martina", "Davide", "Serena", "Riccardo", "Federica", "Stefano", "Alessia", "Simone", "Michela"]
