@@ -14,9 +14,9 @@ func _ready() -> void:
 	await get_tree().create_timer(1.0).timeout
 	$"1".hide()
 	$"go".show()
+	Global.go = true
 	await get_tree().create_timer(1.0).timeout
 	$"go".hide()
-	Global.go = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

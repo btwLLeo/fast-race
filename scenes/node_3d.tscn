@@ -386,7 +386,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.3974
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
 [node name="Start" parent="." instance=ExtResource("15_xk8lq")]
-transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 61.345, 1.54, 89.14)
+transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 61.345, 1.54, 89.225)
 
 [connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
