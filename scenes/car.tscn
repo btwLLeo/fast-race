@@ -22908,6 +22908,8 @@ shadow_mesh = SubResource("ArrayMesh_c8nhm")
 mass = 500.0
 physics_material_override = SubResource("PhysicsMaterial_3k352")
 center_of_mass_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_jp8wa")
 
 [node name="Interior" type="Node3D" parent="."]

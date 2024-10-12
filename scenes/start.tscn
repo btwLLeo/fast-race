@@ -20,6 +20,7 @@ font_size = 30
 script = ExtResource("1_vxqxn")
 
 [node name="3" type="MeshInstance3D" parent="."]
+visible = false
 material_override = SubResource("StandardMaterial3D_ixp5v")
 mesh = SubResource("TextMesh_wbons")
 
@@ -28,10 +29,12 @@ material_override = SubResource("StandardMaterial3D_ixp5v")
 mesh = SubResource("TextMesh_wbons")
 
 [node name="1" type="MeshInstance3D" parent="."]
+visible = false
 material_override = SubResource("StandardMaterial3D_ixp5v")
 mesh = SubResource("TextMesh_wbons")
 
 [node name="go" type="MeshInstance3D" parent="."]
+visible = false
 material_override = SubResource("StandardMaterial3D_ixp5v")
 mesh = SubResource("TextMesh_wbons")
 

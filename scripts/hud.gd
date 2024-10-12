@@ -35,6 +35,10 @@ func _ready() -> void:
 	$"../Path3D/npc2".can_move = false
 	$"../Path3D/npc3".can_move = false
 	Global.go = false
+	$pausemenu/click.volume_db = lerp(-80.0, $pausemenu/click.volume_db, Global.audio.x * Global.audio.z / 10000.0)
+	$"../Path3D/car/Off".volume_db = lerp(-80.0, $"../Path3D/car/Off".volume_db, Global.audio.x * Global.audio.z / 10000.0)
+	$"../Path3D/car/On".volume_db = lerp(-80.0, $"../Path3D/car/On".volume_db, Global.audio.x * Global.audio.z / 10000.0)
+	$"../Path3D/car/Crash".volume_db = lerp(-80.0, $"../Path3D/car/Crash".volume_db, Global.audio.x * Global.audio.z / 10000.0)
 
 func ordinal_position(n: int) -> String:
 	if n % 10 == 1 and n % 100 != 11:

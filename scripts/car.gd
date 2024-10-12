@@ -22,6 +22,8 @@ var tot_laps = 1
 var laps_done = 0
 var progress = 0.0
 
+var can_crash = true
+
 @onready var raycast = $RayCast3D
 @onready var giu = $RayCast3D2
 @onready var py = position.y
@@ -40,6 +42,9 @@ func _ready() -> void:
 	$On.stream_paused = true
 
 func _physics_process(delta: float) -> void:
+	var t = $".".get_colliding_bodies()
+	for x in t:
+		_on_body_entered(x)
 	progress = $"..".curve.get_closest_offset(position) + laps_done * $"..".curve.get_baked_length()
 	if Input.get_action_strength("freno"):
 		go_to_last_checkpoint()
@@ -106,10 +111,10 @@ func apply_force_and_flip():
 func _on_body_entered(body: Node) -> void:
 	if body.name == "st_checkpoint":
 		check[0] = true
-	if body.name == "in_checkpoint" + str(last + 1):
+	elif body.name == "in_checkpoint" + str(last + 1):
 		check[last] = true
 		last += 1
-	if body.name == "en_checkpoint":
+	elif body.name == "en_checkpoint":
 		if check[-1]:
 			laps_done += 1
 			check.fill(false)
@@ -121,6 +126,10 @@ func _on_body_entered(body: Node) -> void:
 			$back_right.engine_force = 0
 			can_move = false
 			$"../../HUD".en = true
+	else:
+		if can_crash:
+			can_crash = false
+			$Crash.play()
 
 func go_to_last_checkpoint() -> void:
 	if last != -1:
@@ -202,3 +211,7 @@ func _on_in_checkpoint_13_body_entered(_body: Node3D) -> void:
 
 func _on_flag_button_pressed() -> void:
 	go_to_last_checkpoint()
+
+
+func _on_crash_finished() -> void:
+	can_crash = true

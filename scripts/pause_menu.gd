@@ -22,8 +22,8 @@ func _on_quit_pressed() -> void:
 
 func _on_restart_pressed() -> void:
 	resume()
-	get_tree().reload_current_scene()
 	$click.play()
+	get_tree().reload_current_scene()
 
 func _on_pause_button_pressed() -> void:
 	pause()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=29 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c8n6wsq13aitx" path="res://scenes/speedometer.tscn" id="9_53t5c"]
 [ext_resource type="AudioStream" uid="uid://b4jdmjjgod2ji" path="res://audio/off.wav" id="12_nwcpx"]
 [ext_resource type="AudioStream" uid="uid://ce1i0mksh0owp" path="res://audio/on.wav" id="13_vgq4g"]
+[ext_resource type="AudioStream" uid="uid://bq685sn1726a5" path="res://audio/crash.mp3" id="14_baqyt"]
 [ext_resource type="PackedScene" uid="uid://dv2wv0vaapjfu" path="res://scenes/start.tscn" id="15_xk8lq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
@@ -371,6 +372,10 @@ stream = ExtResource("12_nwcpx")
 [node name="On" type="AudioStreamPlayer" parent="Path3D/car"]
 stream = ExtResource("13_vgq4g")
 
+[node name="Crash" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("14_baqyt")
+volume_db = 12.0
+
 [node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
@@ -381,7 +386,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.3974
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
 
 [node name="Start" parent="." instance=ExtResource("15_xk8lq")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 61.345, 1.54, 89.14)
+transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 61.345, 1.54, 89.14)
 
 [connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
@@ -418,6 +423,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 61.345
 [connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/car" method="_on_in_checkpoint_13_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/npc" method="_on_in_checkpoint_13_body_entered"]
 [connection signal="body_entered" from="Path3D/car" to="Path3D/car" method="_on_body_entered"]
+[connection signal="finished" from="Path3D/car/Crash" to="Path3D/car" method="_on_crash_finished"]
 [connection signal="body_entered" from="Path3D/npc" to="Path3D/npc" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/npc2" to="Path3D/npc2" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/npc3" to="Path3D/npc3" method="_on_body_entered"]
