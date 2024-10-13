@@ -31,14 +31,19 @@ func _get_resolution(index) -> Vector2i:
 
 
 func _check_resolution(resolution: Vector2i):
+	var boh = 100
+	var j = 0
 	for i in resolution_option_button.get_item_count():
 		if _get_resolution(i) == resolution:
 			return i
+		if abs(_get_resolution(i).x + _get_resolution(i).y - (resolution.x + resolution.y)) < boh:
+			j = i
+	return j
 
 
 func _first_time() -> void:
 	DisplayServer.window_set_size(DisplayServer.screen_get_size())
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	DisplayServer.window_set_vsync_mode(vsync)
 	resolution_option_button.select(_check_resolution(DisplayServer.screen_get_size()))
 	get_tree().root.mesh_lod_threshold = mesh_lod
@@ -51,9 +56,14 @@ func _first_time() -> void:
 	settings_file.set_value("audio", "Music", audio.y)
 	settings_file.set_value("audio", "SFX", audio.z)
 	
+	settings_file.set_value("game", "enemies", 0)
+	settings_file.set_value("game", "difficulty", 30)
+	
 	Global.lod = mesh_lod
 	Global.audio = audio
 	Global.vsync = vsync
+	Global.n_enemies = 0
+	Global.max_speed = 30
 
 	settings_file.save(OS.get_user_data_dir() + "/settings.cfg")
 
@@ -63,7 +73,7 @@ func _load_settings():
 		_first_time()
 	else:
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		DisplayServer.window_set_size(display_resolution)
 		get_window().size = display_resolution
 		vsync = settings_file.get_value("VIDEO", "vsync")
@@ -72,7 +82,11 @@ func _load_settings():
 		get_tree().root.mesh_lod_threshold = mesh_lod
 		audio.x = settings_file.get_value("audio", "General")
 		audio.y = settings_file.get_value("audio", "Music")
-		audio.z =settings_file.get_value("audio", "SFX")
+		audio.z = settings_file.get_value("audio", "SFX")
+		Global.n_enemies = settings_file.get_value("game", "enemies")
+		Global.max_speed = settings_file.get_value("game", "difficulty")
+		%level_Optionbutton.select((Global.max_speed - 30) / 15)
+		%enemies_OptionButton.select(Global.n_enemies)
 		%General_HScrollBar.value = audio.x
 		%Music_HScrollBar.value = audio.y
 		%SFX_HScrollBar.value = audio.z
@@ -93,6 +107,9 @@ func _save_settings() -> void:
 	settings_file.set_value("audio", "General", audio.x)
 	settings_file.set_value("audio", "Music", audio.y)
 	settings_file.set_value("audio", "SFX", audio.z)
+	# -- game
+	settings_file.set_value("game", "enemies", Global.n_enemies)
+	settings_file.set_value("game", "difficulty", Global.max_speed)
 
 	var file_path = OS.get_user_data_dir() + "/settings.cfg"
 	settings_file.save(file_path)
@@ -100,6 +117,7 @@ func _save_settings() -> void:
 
 func _ready():
 	_load_settings()
+	print(display_resolution)
 	resolution_option_button.select(_check_resolution(display_resolution))
 	$AudioStreamPlayer.play()
 	
@@ -130,7 +148,6 @@ func _on_exit_button_pressed():
 func _on_resolution_optionbutton_item_selected(index):
 	get_window().size = _get_resolution(index)
 	$click.play()
-
 
 func _on_window_mode_optionbutton_item_selected(_index):
 	pass  # Replace with function body.
@@ -181,6 +198,14 @@ func _on_apply_button_pressed():
 
 
 func _on_vsync_option_button_item_selected(index):
-	# check the documentation about vsync : https://docs.godotengine.org/en/stable/classes/class_displayserver.html#enum-displayserver-vsyncmode
 	vsync = index
+	DisplayServer.window_set_vsync_mode(vsync)
 	$click.play()
+
+
+func _on_level_optionbutton_item_selected(index: int) -> void:
+	Global.max_speed = 15 * index + 30
+
+
+func _on_enemies_option_button_item_selected(index: int) -> void:
+	Global.n_enemies = index

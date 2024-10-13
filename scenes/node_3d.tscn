@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=29 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -12,7 +12,6 @@
 [ext_resource type="FontFile" uid="uid://nr28cj3h87m6" path="res://assets/RACESPACEREGULAR.otf" id="6_o02al"]
 [ext_resource type="Texture2D" uid="uid://4gw0pa13n3eh" path="res://assets/flag.png" id="7_uig7i"]
 [ext_resource type="PackedScene" uid="uid://c8n6wsq13aitx" path="res://scenes/speedometer.tscn" id="9_53t5c"]
-[ext_resource type="Script" path="res://scenes/camera_3d.gd" id="10_6asf4"]
 [ext_resource type="AudioStream" uid="uid://b4jdmjjgod2ji" path="res://audio/off.wav" id="12_nwcpx"]
 [ext_resource type="AudioStream" uid="uid://ce1i0mksh0owp" path="res://audio/on.wav" id="13_vgq4g"]
 [ext_resource type="AudioStream" uid="uid://bq685sn1726a5" path="res://audio/crash.mp3" id="14_baqyt"]
@@ -191,7 +190,6 @@ transform = Transform3D(1, 0, 0, 0, -0.0200176, 0.9998, 0, -0.9998, -0.0200176, 
 cull_mask = 1047553
 projection = 1
 size = 188.334
-script = ExtResource("10_6asf4")
 
 [node name="Speedometer" parent="HUD" instance=ExtResource("9_53t5c")]
 position = Vector2(329, 474)

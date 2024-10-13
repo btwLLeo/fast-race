@@ -2,8 +2,6 @@ extends VehicleBody3D
 
 var max_rpm = 4000.0
 var max_torque = 45
-@onready var in_yaw = Input.get_gravity().y * (PI / 4) / 9.81
-var yaw = 0
 var roll = 0
 var pitch = 0
 var downforce_coefficient = 10.0
@@ -49,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	if Input.get_action_strength("freno"):
 		go_to_last_checkpoint()
 	if raycast.is_colliding():
-		if raycast.get_collider().name == "track" or raycast.get_collider().name == "grass":
+		if raycast.get_collider().name != "StaticBody3D":
 			apply_force_and_flip()
 	if giu.is_colliding():
 		var collider = giu.get_collider()
@@ -66,9 +64,8 @@ func _physics_process(delta: float) -> void:
 		var downforce = clamp(downforce_coefficient * speed * speed, 0, max_downforce)
 		apply_central_force(Vector3(0, -downforce, 0))
 		var gyro_data = Input.get_gravity()
-		yaw = gyro_data.y * (PI / 4) / 9.81 - in_yaw
 		roll = gyro_data.x * (-PI/4) / 9.81
-		pitch = gyro_data.z * -1.0 / 9.81
+		pitch = gyro_data.z * -1.0 / 4.905
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
 		steering = lerp(steering, max(-PI/4, min(PI/4, Input.get_axis("right", "left"))) * steering_factor * 0.35, 5 * delta)
 		if(roll):
@@ -80,9 +77,6 @@ func _physics_process(delta: float) -> void:
 				pitch = 0
 			acceleration = max(-2, min(2, pitch)) * 100
 		rpm = $back_left.get_rpm()
-		
-		if Global.can_yaw and yaw:
-			$Camera3D.rotation.y = yaw
 		
 		if acceleration * sign(rpm) > 0:
 			rpm = $back_left.get_rpm()
@@ -104,7 +98,6 @@ func _physics_process(delta: float) -> void:
 
 func apply_force_and_flip():
 	linear_velocity.y = upward_force
-
 	apply_torque_impulse(Vector3(0, 0, flip_impulse))
 
 

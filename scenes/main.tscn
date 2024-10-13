@@ -134,31 +134,19 @@ offset_bottom = 68.0
 text = "Level"
 
 [node name="level_Optionbutton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 26.0
 offset_top = 72.5
 offset_right = 210.0
 offset_bottom = 103.5
-item_count = 10
-popup/item_0/text = "640x480"
-popup/item_1/text = "800x600"
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_1/text = "Medium"
 popup/item_1/id = 1
-popup/item_2/text = "1024x768"
+popup/item_2/text = "Hard"
 popup/item_2/id = 2
-popup/item_3/text = "1280x720"
-popup/item_3/id = 3
-popup/item_4/text = "1366x768"
-popup/item_4/id = 4
-popup/item_5/text = "1600x900"
-popup/item_5/id = 5
-popup/item_6/text = "1920x1080"
-popup/item_6/id = 6
-popup/item_7/text = "2560x1440"
-popup/item_7/id = 7
-popup/item_8/text = "3840x2160"
-popup/item_8/id = 8
-popup/item_9/text = "7680x4320"
-popup/item_9/id = 9
 
 [node name="enemies_label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
 layout_mode = 0
@@ -169,18 +157,20 @@ offset_bottom = 68.5
 text = "Enemies:"
 
 [node name="enemies_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 276.0
 offset_top = 73.5
 offset_right = 460.0
 offset_bottom = 105.5
+selected = 0
 item_count = 4
-popup/item_0/text = "off"
-popup/item_1/text = "Normal"
+popup/item_0/text = "0"
+popup/item_1/text = "1"
 popup/item_1/id = 1
-popup/item_2/text = "Adaptative"
+popup/item_2/text = "2"
 popup/item_2/id = 2
-popup/item_3/text = "MailBox"
+popup/item_3/text = "3"
 popup/item_3/id = 3
 
 [node name="Video" type="TabBar" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer"]
@@ -392,6 +382,8 @@ text = "Return
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Start_button" to="CanvasLayer/MainMenu" method="_on_start_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Option_button" to="CanvasLayer/MainMenu" method="_on_option_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Exit_button" to="CanvasLayer/MainMenu" method="_on_exit_button_pressed"]
+[connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game/level_Optionbutton" to="CanvasLayer/MainMenu" method="_on_level_optionbutton_item_selected"]
+[connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game/enemies_OptionButton" to="CanvasLayer/MainMenu" method="_on_enemies_option_button_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Resolution_Optionbutton" to="CanvasLayer/MainMenu" method="_on_resolution_optionbutton_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Vsync_OptionButton" to="CanvasLayer/MainMenu" method="_on_vsync_option_button_item_selected"]
 [connection signal="value_changed" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Preset_HSlider" to="CanvasLayer/MainMenu" method="_on_preset_h_slider_value_changed"]
