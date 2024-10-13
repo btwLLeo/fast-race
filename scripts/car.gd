@@ -16,7 +16,7 @@ var can_move = false
 var check = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 
 var last = -1
-var tot_laps = 1
+var tot_laps = Global.laps
 var laps_done = 0
 var progress = 0.0
 

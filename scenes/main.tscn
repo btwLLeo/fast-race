@@ -173,6 +173,45 @@ popup/item_2/id = 2
 popup/item_3/text = "3"
 popup/item_3/id = 3
 
+[node name="laps_label" type="Label" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -51.595
+offset_right = 83.0
+offset_bottom = -25.595
+grow_horizontal = 2
+grow_vertical = 2
+text = "Laps:"
+
+[node name="laps_OptionButton" type="OptionButton" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -16.0
+offset_right = 92.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "1"
+popup/item_1/text = "2"
+popup/item_1/id = 1
+popup/item_2/text = "3"
+popup/item_2/id = 2
+popup/item_3/text = "4"
+popup/item_3/id = 3
+
 [node name="Video" type="TabBar" parent="CanvasLayer/MainMenu/OptionContainer/TabContainer"]
 visible = false
 custom_minimum_size = Vector2(0, 20)
@@ -384,6 +423,7 @@ text = "Return
 [connection signal="pressed" from="CanvasLayer/MainMenu/MainContainer/Exit_button" to="CanvasLayer/MainMenu" method="_on_exit_button_pressed"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game/level_Optionbutton" to="CanvasLayer/MainMenu" method="_on_level_optionbutton_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game/enemies_OptionButton" to="CanvasLayer/MainMenu" method="_on_enemies_option_button_item_selected"]
+[connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Game/laps_OptionButton" to="CanvasLayer/MainMenu" method="_on_laps_option_button_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Resolution_Optionbutton" to="CanvasLayer/MainMenu" method="_on_resolution_optionbutton_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Vsync_OptionButton" to="CanvasLayer/MainMenu" method="_on_vsync_option_button_item_selected"]
 [connection signal="value_changed" from="CanvasLayer/MainMenu/OptionContainer/TabContainer/Video/Preset_HSlider" to="CanvasLayer/MainMenu" method="_on_preset_h_slider_value_changed"]

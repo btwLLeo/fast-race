@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 [gd_scene load_steps=32 format=3 uid="uid://b4uisagw6ce5f"]
+=======
+[gd_scene load_steps=32 format=3 uid="uid://dgu4ps22b2sdt"]
+>>>>>>> c159caf3f0da108c1356f6c4679a6ccf17bacc77
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -19,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://epnu5y251r86" path="res://assets/free-red-arrow.png" id="15_ekvwp"]
 [ext_resource type="AudioStream" uid="uid://cfx21nv4hqvun" path="res://audio/ding-small-bell-sfx-233008.mp3" id="15_ux0vu"]
 [ext_resource type="PackedScene" uid="uid://dv2wv0vaapjfu" path="res://scenes/start.tscn" id="15_xk8lq"]
+[ext_resource type="PackedScene" uid="uid://b2ahlld8fq0oh" path="res://scenes/line.tscn" id="19_qpg28"]
 
 [sub_resource type="Curve3D" id="Curve3D_bph2f"]
 bake_interval = 512.0
@@ -427,11 +432,17 @@ mesh = SubResource("BoxMesh_tvn3l")
 [node name="Start" parent="." instance=ExtResource("15_xk8lq")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 61.345, 1.54, 89.225)
 
+<<<<<<< HEAD
 [connection signal="body_entered" from="Path3D/npc" to="Path3D/npc" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/npc2" to="Path3D/npc2" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/npc3" to="Path3D/npc3" method="_on_body_entered"]
 [connection signal="body_entered" from="Path3D/car" to="Path3D/car" method="_on_body_entered"]
 [connection signal="finished" from="Path3D/car/Crash" to="Path3D/car" method="_on_crash_finished"]
+=======
+[node name="line" parent="." instance=ExtResource("19_qpg28")]
+transform = Transform3D(-1.74846e-09, 0, 0.04, 0, 0.04, 0, -0.04, 0, -1.74846e-09, 69.0977, 2.84626, 91.0669)
+
+>>>>>>> c159caf3f0da108c1356f6c4679a6ccf17bacc77
 [connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]

@@ -8,6 +8,7 @@ var vsync: int = 0
 var audio: Vector3 = Vector3(70.0, 70.0, 70.0)
 var display_resolution : Vector2i = DisplayServer.screen_get_size()
 var mesh_lod = 1.1
+var max_display_resolution = Vector2i(1920, 1080)
 
 
 @onready var resolution_option_button = get_node("%Resolution_Optionbutton")
@@ -65,7 +66,7 @@ func _load_settings():
 		_first_time()
 	else:
 		display_resolution = settings_file.get_value("VIDEO","Resolution")
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		DisplayServer.window_set_size(display_resolution)
 		get_window().size = display_resolution
 		vsync = settings_file.get_value("VIDEO", "vsync")
@@ -77,6 +78,7 @@ func _load_settings():
 		audio.z = settings_file.get_value("audio", "SFX")
 		Global.n_enemies = settings_file.get_value("game", "enemies")
 		Global.max_speed = settings_file.get_value("game", "difficulty")
+		Global.laps = settings_file.get_value("game", "laps")
 		%level_Optionbutton.select((Global.max_speed - 30) / 15)
 		%enemies_OptionButton.select(Global.n_enemies)
 		%General_HScrollBar.value = audio.x
@@ -84,6 +86,7 @@ func _load_settings():
 		%SFX_HScrollBar.value = audio.z
 		%Vsync_OptionButton.select(vsync)
 		%Preset_HSlider.value = mesh_lod * 10 - 1
+		%laps_OptionButton.select(Global.laps - 1)
 		Global.lod = mesh_lod
 		Global.audio = audio
 		Global.vsync = vsync
@@ -102,12 +105,16 @@ func _save_settings() -> void:
 	# -- game
 	settings_file.set_value("game", "enemies", Global.n_enemies)
 	settings_file.set_value("game", "difficulty", Global.max_speed)
+	settings_file.set_value("game", "laps", Global.laps)
 
 	var file_path = OS.get_user_data_dir() + "/settings.cfg"
 	settings_file.save(file_path)
 
 
 func _ready():
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	max_display_resolution = get_window().size
+	print(max_display_resolution)
 	_load_settings()
 	print(display_resolution)
 	resolution_option_button.select(_check_resolution(display_resolution))
@@ -138,7 +145,7 @@ func _on_exit_button_pressed():
 
 
 func _on_resolution_optionbutton_item_selected(index):
-	get_window().size = _get_resolution(index)
+	print("i don't know anymore")
 	$click.play()
 
 func _on_window_mode_optionbutton_item_selected(_index):
@@ -201,3 +208,7 @@ func _on_level_optionbutton_item_selected(index: int) -> void:
 
 func _on_enemies_option_button_item_selected(index: int) -> void:
 	Global.n_enemies = index
+
+
+func _on_laps_option_button_item_selected(index: int) -> void:
+	Global.laps = index + 1
