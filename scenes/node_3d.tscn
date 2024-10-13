@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=31 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://ce1i0mksh0owp" path="res://audio/on.wav" id="13_vgq4g"]
 [ext_resource type="AudioStream" uid="uid://bq685sn1726a5" path="res://audio/crash.mp3" id="14_baqyt"]
 [ext_resource type="Texture2D" uid="uid://epnu5y251r86" path="res://assets/free-red-arrow.png" id="15_ekvwp"]
+[ext_resource type="AudioStream" uid="uid://cfx21nv4hqvun" path="res://audio/ding-small-bell-sfx-233008.mp3" id="15_ux0vu"]
 [ext_resource type="PackedScene" uid="uid://dv2wv0vaapjfu" path="res://scenes/start.tscn" id="15_xk8lq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
@@ -68,7 +69,7 @@ albedo_texture = ExtResource("15_ekvwp")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ef2e3"]
 material = SubResource("StandardMaterial3D_lofbd")
-size = Vector2(10, 10)
+size = Vector2(20, 20)
 
 [node name="game" type="Node3D"]
 
@@ -400,6 +401,10 @@ stream = ExtResource("13_vgq4g")
 [node name="Crash" type="AudioStreamPlayer" parent="Path3D/car"]
 stream = ExtResource("14_baqyt")
 volume_db = 12.0
+
+[node name="Bell" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("15_ux0vu")
+volume_db = -27.662
 
 [node name="sagoma" type="MeshInstance3D" parent="Path3D/car"]
 transform = Transform3D(-0.0735339, 0, 0.997293, 0, 1, 0, -0.997293, 0, -0.0735339, -0.352257, 7.16189, -3.69372)

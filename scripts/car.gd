@@ -107,6 +107,7 @@ func _on_body_entered(body: Node) -> void:
 	elif body.name == "in_checkpoint" + str(last + 1):
 		check[last] = true
 		last += 1
+		$Bell.play()
 	elif body.name == "en_checkpoint":
 		if check[-1]:
 			laps_done += 1
