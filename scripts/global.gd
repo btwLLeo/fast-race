@@ -7,8 +7,7 @@ var p1 = 0
 var lod = 0.0
 var n_enemies = 1
 var tipo_livello = 0
-var camera_dentro = true
-var can_yaw = false
+var scaling = 0.0
 var max_speed = 60.0
 var speed = 0.0
 var audio: Vector3 = Vector3(70.0, 70.0, 70.0)
@@ -25,5 +24,5 @@ func make_classifica():
 		if x != p1:
 			s += nomi[randi() % len(nomi)] + "\n"
 		else:
-			s += "tu\n"
+			s += "You\n"
 	return s

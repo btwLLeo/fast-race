@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		apply_central_force(Vector3(0, -downforce, 0))
 		var gyro_data = Input.get_gravity()
 		roll = gyro_data.x * (-PI/4) / 9.81
-		pitch = gyro_data.z * -1.0 / 4.905
+		pitch = gyro_data.z * -1.0 / 9.81
 		var steering_factor = lerp(max_steering_angle, min_steering_angle, speed / max_speed)
 		steering = lerp(steering, max(-PI/4, min(PI/4, Input.get_axis("right", "left"))) * steering_factor * 0.35, 5 * delta)
 		if(roll):
@@ -116,6 +116,7 @@ func _on_body_entered(body: Node) -> void:
 			check.fill(false)
 			check[0] = true
 			last = -1
+			$Bell.play()
 		if laps_done >= tot_laps:
 			linear_velocity = Vector3.ZERO
 			$back_left.engine_force = 0

@@ -5,10 +5,10 @@ var settings_file = ConfigFile.new()
 var vsync: int = 0
 
 # - x : General , y : Music , z : SFX
-var audio: Vector3 = Vector3(70.0, 70.0, 70.0)
-var display_resolution : Vector2i = DisplayServer.screen_get_size()
-var mesh_lod = 1.1
-var max_display_resolution = Vector2i(1920, 1080)
+var audio := Vector3(70.0, 70.0, 70.0)
+var resolution_index := 0
+var mesh_lod := 1.1
+var max_display_resolution := Vector2i(1920, 1080)
 
 
 @onready var resolution_option_button = get_node("%Resolution_Optionbutton")
@@ -35,13 +35,16 @@ func _check_resolution(resolution: Vector2i):
 
 
 func _first_time() -> void:
+	print("first")
 	DisplayServer.window_set_size(DisplayServer.screen_get_size())
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	DisplayServer.window_set_vsync_mode(vsync)
 	resolution_option_button.select(_check_resolution(DisplayServer.screen_get_size()))
 	get_tree().root.mesh_lod_threshold = mesh_lod
+	resolution_index = _check_resolution(get_window().size)
+	print(_get_resolution(resolution_index))
 	# -- Video
-	settings_file.set_value("VIDEO", "Resolution", get_window().size)
+	settings_file.set_value("VIDEO", "Resolution", resolution_index)
 	settings_file.set_value("VIDEO", "vsync", vsync)
 	settings_file.set_value("VIDEO", "Graphics", mesh_lod)
 	# -- audio
@@ -65,10 +68,10 @@ func _load_settings():
 	if settings_file.load(OS.get_user_data_dir() + "/settings.cfg") != OK:
 		_first_time()
 	else:
-		display_resolution = settings_file.get_value("VIDEO","Resolution")
+		resolution_index = settings_file.get_value("VIDEO", "Resolution")
+		print(_get_resolution(resolution_index))
+		_on_resolution_optionbutton_item_selected(resolution_index)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		DisplayServer.window_set_size(display_resolution)
-		get_window().size = display_resolution
 		vsync = settings_file.get_value("VIDEO", "vsync")
 		DisplayServer.window_set_vsync_mode(vsync)
 		mesh_lod = settings_file.get_value("VIDEO", "Graphics")
@@ -95,7 +98,8 @@ func _load_settings():
 
 func _save_settings() -> void:
 	# -- Video
-	settings_file.set_value("VIDEO", "Resolution", get_window().size)
+	settings_file.set_value("VIDEO", "Resolution", resolution_index)
+	print(_get_resolution(resolution_index))
 	settings_file.set_value("VIDEO", "vsync", vsync)
 	settings_file.set_value("VIDEO", "Graphics", mesh_lod)
 	# -- audio
@@ -112,12 +116,8 @@ func _save_settings() -> void:
 
 
 func _ready():
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	max_display_resolution = get_window().size
-	print(max_display_resolution)
 	_load_settings()
-	print(display_resolution)
-	resolution_option_button.select(_check_resolution(display_resolution))
+	resolution_option_button.select(resolution_index)
 	$AudioStreamPlayer.play()
 	
 
@@ -145,10 +145,12 @@ func _on_exit_button_pressed():
 
 
 func _on_resolution_optionbutton_item_selected(index):
-	print("i don't know anymore")
+	Global.scaling = _get_resolution(index).y / 1080
+	get_viewport().scaling_3d_scale = Global.scaling
+	resolution_index = index
 	$click.play()
 
-func _on_window_mode_optionbutton_item_selected(_index):
+func _on_window_mode_optionbutton_item_selected(index):
 	pass
 
 

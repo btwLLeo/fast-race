@@ -198,7 +198,7 @@ projection = 1
 size = 188.334
 
 [node name="Speedometer" parent="HUD" instance=ExtResource("9_53t5c")]
-position = Vector2(329, 474)
+position = Vector2(615, 878)
 rotation = 0.18326
 scale = Vector2(0.18, 0.18)
 skew = 0.148353

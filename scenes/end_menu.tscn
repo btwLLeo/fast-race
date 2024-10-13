@@ -107,7 +107,7 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_7eikf")
 theme_override_font_sizes/font_size = 30
-text = "Classifica :"
+text = "Leaderboard :"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
 layout_mode = 1
