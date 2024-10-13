@@ -72,7 +72,7 @@ func _on_body_entered(body: Node) -> void:
 		var num_str = body.name.replace("in_checkpoint", "")
 		var last_num = int(num_str)
 		last = last_num
-	if body.name == "en_checkpoint" and $"../../HUD".st:
+	if body.name == "en_checkpoint":
 		laps_done += 1
 		last = -1
 
@@ -87,7 +87,7 @@ func go_to_last_checkpoint() -> void:
 	$back_left.engine_force = 0
 	$back_right.engine_force = 0
 	position.y = py 
-	progress = $"..".curve.get_closest_offset(position) + laps_done * $"..".curve.get_baked_length()
+	progress = path.curve.get_closest_offset(position) + laps_done * path.curve.get_baked_length()
 
 func _on_st_checkpoint_body_entered(_body: Node3D) -> void:
 	if _body == $".":

@@ -126,7 +126,7 @@ func _on_body_entered(body: Node) -> void:
 			$back_right.engine_force = 0
 			can_move = false
 			$"../../HUD".en = true
-	else:
+	elif body.name == "StaticBody3D" or body.name == "npc":
 		if can_crash:
 			can_crash = false
 			$Crash.play()
