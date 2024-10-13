@@ -7,7 +7,7 @@ var pitch = 0
 var downforce_coefficient = 10.0
 var max_downforce = 1000.0
 
-var max_speed = 60.0
+var max_speed = Global.max_speed
 var max_steering_angle = PI / 4
 var min_steering_angle = PI / 16
 
@@ -34,6 +34,8 @@ var traction = 1
 var dead_zone = 0.3
 
 func _ready() -> void:
+	max_rpm = 200 * max_speed / 3
+	max_torque = max_speed - 15
 	$Off.play()
 	$On.play()
 	$Off.stream_paused = true

@@ -33,9 +33,9 @@ func _ready() -> void:
 	follow.h_offset = randf_range(-0.5, 0.5)
 	max_torque = randf_range(30.0, 50.0)
 	max_speed = randf_range(Global.max_speed, 4 * Global.max_speed / 3)
-
+var frame = 0
 func _physics_process(delta: float) -> void:
-	if can_move:
+	if can_move and frame == 0:
 		var x = position.x if !is_nan(position.x) else 0.0
 		var y = position.z if !is_nan(position.z) else 0.0
 		var p = path.curve.get_closest_point(position)
@@ -66,8 +66,11 @@ func _physics_process(delta: float) -> void:
 		$back_left.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
 		rpm = $back_right.get_rpm()
 		$back_right.engine_force = acceleration * max_torque * (1 - rpm / max_rpm)
+	frame += 1
+	frame %= 20
 
 func _on_body_entered(body: Node) -> void:
+	print($".".name, " did ", laps_done, " laps con un progress di ", progress)
 	if body.name.begins_with("in_checkpoint"):
 		var num_str = body.name.replace("in_checkpoint", "")
 		var last_num = int(num_str)

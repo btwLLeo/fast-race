@@ -1,7 +1,8 @@
-[gd_scene load_steps=31 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=32 format=3 uid="uid://b4uisagw6ce5f"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
+[ext_resource type="Script" path="res://scripts/ai.gd" id="2_qurf2"]
 [ext_resource type="Texture2D" uid="uid://cf16irhj1gm2p" path="res://assets/texture_02.svg" id="4_g143m"]
 [ext_resource type="Texture2D" uid="uid://b7vgna4jvirp1" path="res://assets/pause-removebg-preview.png" id="5_4f4yj"]
 [ext_resource type="PackedScene" uid="uid://ccyjswq16c8d5" path="res://scenes/car.tscn" id="5_8tj52"]
@@ -18,6 +19,24 @@
 [ext_resource type="Texture2D" uid="uid://epnu5y251r86" path="res://assets/free-red-arrow.png" id="15_ekvwp"]
 [ext_resource type="AudioStream" uid="uid://cfx21nv4hqvun" path="res://audio/ding-small-bell-sfx-233008.mp3" id="15_ux0vu"]
 [ext_resource type="PackedScene" uid="uid://dv2wv0vaapjfu" path="res://scenes/start.tscn" id="15_xk8lq"]
+
+[sub_resource type="Curve3D" id="Curve3D_bph2f"]
+bake_interval = 512.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82.3054, 0, -1.90851, 0, 0, 0, 0, 0, 0, 112.521, 0, -9.20618, 0, 0, 0, 0, 0, 0, 147.741, 0, -6.25661, 0, 0, 0, 0, 0, 0, 162.629, 0, -8.49113, 0, 0, 0, 0, 0, 0, 170.229, 0, -18.6805, 0, 0, 0, 0, 0, 0, 169.506, 0, -40.2211, 0, 0, 0, 0, 0, 0, 156.16, 0, -108.103, 0, 0, 0, 0, 0, 0, 108.625, 0, -140.677, 0, 0, 0, 0, 0, 0, 91.4693, 0, -144.048, 0, 0, 0, 0, 0, 0, 59.8165, 0, -128.591, 0, 0, 0, 0, 0, 0, 41.0283, 0, -108.392, 0, 0, 0, 0, 0, 0, 22.1686, 0, -100.992, 0, 0, 0, 0, 0, 0, -19.3561, 0, -97.7976, 0, 0, 0, 0, 0, 0, -81.8387, 0, -86.8543, 0, 0, 0, 0, 0, 0, -169.132, 0, -84.0419, 0, 0, 0, 0, 0, 0, -192.449, 0, -74.7775, 0, 0, 0, 0, 0, 0, -184.381, 0, -56.7448, 0, 0, 0, 0, 0, 0, -129.418, 0, -58.0683, 0, 0, 0, 0, 0, 0, -111.265, 0, -51.9472, 0, 0, 0, 0, 0, 0, -117.606, 0, -32.4256, 0, 0, 0, 0, 0, 0, -183.039, 0, -29.2823, 0, 0, 0, 0, 0, 0, -198.315, 0, -19.0252, 0, 0, 0, 0, 0, 0, -191.032, 0, -1.98524, 0, 0, 0, 0, 0, 0, -145.899, 0, -0.827187, 0, 0, 0, 0, 0, 0, -85.2393, 0, -3.80503, 0, 0, 0, 0, 0, 0, -74.6622, 0, -32.7565, 0, 0, 0, 0, 0, 0, -73.6512, 0, -54.925, 0, 0, 0, 0, 0, 0, -41.7259, 0, -64.5204, 0, 0, 0, 0, 0, 0, -4.98078, 0, -69.8143, 0, 0, 0, 0, 0, 0, 46.6384, 0, -69.4835, 0, 0, 0, 0, 0, 0, 64.8128, 0, -73.1231, 0, 0, 0, 0, 0, 0, 89.8624, 0, -92.9755, 0, 0, 0, 0, 0, 0, 120.768, 0, -94.9607, 0, 0, 0, 0, 0, 0, 134.166, 0, -83.5456, 0, 0, 0, 0, 0, 0, 137.847, 0, -50.7891, 0, 0, 0, 0, 0, 0, 116.704, 0, -35.7344, 0, 0, 0, 0, 0, 0, 29.4514, 0, -33.4182, 0, 0, 0, 0, 0, 0, -30.8278, 0, -28.2897, 0, 0, 0, 0, 0, 0, -42.0145, 0, -7.11378, 0, 0, 0, 0, 0, 0, -27.0681, 0, 1.32349, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lofbd"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("15_ekvwp")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ef2e3"]
+material = SubResource("StandardMaterial3D_lofbd")
+size = Vector2(20, 20)
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
 panorama = ExtResource("2_165mp")
@@ -53,25 +72,52 @@ albedo_color = Color(1, 1, 1, 0.25098)
 material = SubResource("StandardMaterial3D_r1iuo")
 size = Vector3(10, 10, 0)
 
-[sub_resource type="Curve3D" id="Curve3D_bph2f"]
-bake_interval = 512.0
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82.3054, 0, -1.90851, 0, 0, 0, 0, 0, 0, 112.521, 0, -9.20618, 0, 0, 0, 0, 0, 0, 147.741, 0, -6.25661, 0, 0, 0, 0, 0, 0, 162.629, 0, -8.49113, 0, 0, 0, 0, 0, 0, 170.229, 0, -18.6805, 0, 0, 0, 0, 0, 0, 169.506, 0, -40.2211, 0, 0, 0, 0, 0, 0, 156.16, 0, -108.103, 0, 0, 0, 0, 0, 0, 108.625, 0, -140.677, 0, 0, 0, 0, 0, 0, 91.4693, 0, -144.048, 0, 0, 0, 0, 0, 0, 59.8165, 0, -128.591, 0, 0, 0, 0, 0, 0, 41.0283, 0, -108.392, 0, 0, 0, 0, 0, 0, 22.1686, 0, -100.992, 0, 0, 0, 0, 0, 0, -19.3561, 0, -97.7976, 0, 0, 0, 0, 0, 0, -81.8387, 0, -86.8543, 0, 0, 0, 0, 0, 0, -169.132, 0, -84.0419, 0, 0, 0, 0, 0, 0, -192.449, 0, -74.7775, 0, 0, 0, 0, 0, 0, -184.381, 0, -56.7448, 0, 0, 0, 0, 0, 0, -129.418, 0, -58.0683, 0, 0, 0, 0, 0, 0, -111.265, 0, -51.9472, 0, 0, 0, 0, 0, 0, -117.606, 0, -32.4256, 0, 0, 0, 0, 0, 0, -183.039, 0, -29.2823, 0, 0, 0, 0, 0, 0, -198.315, 0, -19.0252, 0, 0, 0, 0, 0, 0, -191.032, 0, -1.98524, 0, 0, 0, 0, 0, 0, -145.899, 0, -0.827187, 0, 0, 0, 0, 0, 0, -85.2393, 0, -3.80503, 0, 0, 0, 0, 0, 0, -74.6622, 0, -32.7565, 0, 0, 0, 0, 0, 0, -73.6512, 0, -54.925, 0, 0, 0, 0, 0, 0, -41.7259, 0, -64.5204, 0, 0, 0, 0, 0, 0, -4.98078, 0, -69.8143, 0, 0, 0, 0, 0, 0, 46.6384, 0, -69.4835, 0, 0, 0, 0, 0, 0, 64.8128, 0, -73.1231, 0, 0, 0, 0, 0, 0, 89.8624, 0, -92.9755, 0, 0, 0, 0, 0, 0, 120.768, 0, -94.9607, 0, 0, 0, 0, 0, 0, 134.166, 0, -83.5456, 0, 0, 0, 0, 0, 0, 137.847, 0, -50.7891, 0, 0, 0, 0, 0, 0, 116.704, 0, -35.7344, 0, 0, 0, 0, 0, 0, 29.4514, 0, -33.4182, 0, 0, 0, 0, 0, 0, -30.8278, 0, -28.2897, 0, 0, 0, 0, 0, 0, -42.0145, 0, -7.11378, 0, 0, 0, 0, 0, 0, -27.0681, 0, 1.32349, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-}
-point_count = 42
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lofbd"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 0, 0, 1)
-albedo_texture = ExtResource("15_ekvwp")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_ef2e3"]
-material = SubResource("StandardMaterial3D_lofbd")
-size = Vector2(20, 20)
-
 [node name="game" type="Node3D"]
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.548, 0.72, 90.875)
+top_level = true
+curve = SubResource("Curve3D_bph2f")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
+transform = Transform3D(0.0231792, 0, -0.999618, 0, 0.999986, 0, 0.999618, 0, 0.0231792, 0, 0, 0)
+
+[node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
+script = ExtResource("2_qurf2")
+
+[node name="npc2" parent="Path3D" instance=ExtResource("6_eyebx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4.46268, -0.165, 2.63336)
+script = ExtResource("2_qurf2")
+
+[node name="npc3" parent="Path3D" instance=ExtResource("6_eyebx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -6.10423, -0.165001, -1.25037)
+script = ExtResource("2_qurf2")
+
+[node name="car" parent="Path3D" instance=ExtResource("5_8tj52")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.993717, -0.165, -1.35226)
+
+[node name="Camera3D" type="Camera3D" parent="Path3D/car"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 0.885, -0.011)
+
+[node name="Off" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("12_nwcpx")
+
+[node name="On" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("13_vgq4g")
+
+[node name="Crash" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("14_baqyt")
+volume_db = 12.0
+
+[node name="Bell" type="AudioStreamPlayer" parent="Path3D/car"]
+stream = ExtResource("15_ux0vu")
+volume_db = -27.662
+
+[node name="sagoma" type="MeshInstance3D" parent="Path3D/car"]
+transform = Transform3D(-0.0735339, 0, 0.997293, 0, 1, 0, -0.997293, 0, -0.0735339, -0.352257, 7.16189, -3.69372)
+mesh = SubResource("PlaneMesh_ef2e3")
+skeleton = NodePath("../../../Node3D")
 
 [node name="circuito" parent="." instance=ExtResource("1_afkvq")]
 
@@ -378,87 +424,77 @@ shape = SubResource("BoxShape3D_pft3f")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/in_checkpoint13"]
 mesh = SubResource("BoxMesh_tvn3l")
 
-[node name="Path3D" type="Path3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.548, 0.72, 90.875)
-top_level = true
-curve = SubResource("Curve3D_bph2f")
-
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(0.0231792, 0, -0.999618, 0, 0.999986, 0, 0.999618, 0, 0.0231792, 0, 0, 0)
-
-[node name="car" parent="Path3D" instance=ExtResource("5_8tj52")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.993717, -0.165, -1.35226)
-
-[node name="Camera3D" type="Camera3D" parent="Path3D/car"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.35, 0.885, -0.011)
-
-[node name="Off" type="AudioStreamPlayer" parent="Path3D/car"]
-stream = ExtResource("12_nwcpx")
-
-[node name="On" type="AudioStreamPlayer" parent="Path3D/car"]
-stream = ExtResource("13_vgq4g")
-
-[node name="Crash" type="AudioStreamPlayer" parent="Path3D/car"]
-stream = ExtResource("14_baqyt")
-volume_db = 12.0
-
-[node name="Bell" type="AudioStreamPlayer" parent="Path3D/car"]
-stream = ExtResource("15_ux0vu")
-volume_db = -27.662
-
-[node name="sagoma" type="MeshInstance3D" parent="Path3D/car"]
-transform = Transform3D(-0.0735339, 0, 0.997293, 0, 1, 0, -0.997293, 0, -0.0735339, -0.352257, 7.16189, -3.69372)
-mesh = SubResource("PlaneMesh_ef2e3")
-skeleton = NodePath("../../../Node3D")
-
-[node name="npc" parent="Path3D" instance=ExtResource("6_eyebx")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
-
-[node name="npc2" parent="Path3D" instance=ExtResource("6_eyebx")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
-
-[node name="npc3" parent="Path3D" instance=ExtResource("6_eyebx")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.39742, -0.165, 2.66164)
-
 [node name="Start" parent="." instance=ExtResource("15_xk8lq")]
 transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 61.345, 1.54, 89.225)
 
+[connection signal="body_entered" from="Path3D/npc" to="Path3D/npc" method="_on_body_entered"]
+[connection signal="body_entered" from="Path3D/npc2" to="Path3D/npc2" method="_on_body_entered"]
+[connection signal="body_entered" from="Path3D/npc3" to="Path3D/npc3" method="_on_body_entered"]
+[connection signal="body_entered" from="Path3D/car" to="Path3D/car" method="_on_body_entered"]
+[connection signal="finished" from="Path3D/car/Crash" to="Path3D/car" method="_on_crash_finished"]
 [connection signal="pressed" from="HUD/flagButton" to="Path3D/car" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="HUD/pauseButton" to="HUD/pausemenu" method="_on_pause_button_pressed"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/car" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc" method="_on_st_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc2" method="_on_st_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/st_checkpoint" to="Path3D/npc3" method="_on_st_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/car" method="_on_en_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/npc" method="_on_en_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/npc2" method="_on_en_checkpoint_body_entered"]
+[connection signal="body_entered" from="Node3D/en_checkpoint" to="Path3D/npc3" method="_on_en_checkpoint_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint0" to="Path3D/car" method="_on_in_checkpoint_0_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint0" to="Path3D/npc" method="_on_in_checkpoint_0_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint0" to="Path3D/npc2" method="_on_in_checkpoint_0_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint0" to="Path3D/npc3" method="_on_in_checkpoint_0_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint1" to="Path3D/car" method="_on_in_checkpoint_1_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint1" to="Path3D/npc" method="_on_in_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint1" to="Path3D/npc2" method="_on_in_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint1" to="Path3D/npc3" method="_on_in_checkpoint_1_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint2" to="Path3D/car" method="_on_in_checkpoint_2_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint2" to="Path3D/npc" method="_on_in_checkpoint_2_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint2" to="Path3D/npc2" method="_on_in_checkpoint_2_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint2" to="Path3D/npc3" method="_on_in_checkpoint_2_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint3" to="Path3D/car" method="_on_in_checkpoint_3_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint3" to="Path3D/npc" method="_on_in_checkpoint_3_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint3" to="Path3D/npc2" method="_on_in_checkpoint_3_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint3" to="Path3D/npc3" method="_on_in_checkpoint_3_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint4" to="Path3D/car" method="_on_in_checkpoint_4_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint4" to="Path3D/npc" method="_on_in_checkpoint_4_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint4" to="Path3D/npc2" method="_on_in_checkpoint_4_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint4" to="Path3D/npc3" method="_on_in_checkpoint_4_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint5" to="Path3D/car" method="_on_in_checkpoint_5_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint5" to="Path3D/npc" method="_on_in_checkpoint_5_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint5" to="Path3D/npc2" method="_on_in_checkpoint_5_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint5" to="Path3D/npc3" method="_on_in_checkpoint_5_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint6" to="Path3D/car" method="_on_in_checkpoint_6_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint6" to="Path3D/npc" method="_on_in_checkpoint_6_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint6" to="Path3D/npc2" method="_on_in_checkpoint_6_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint6" to="Path3D/npc3" method="_on_in_checkpoint_6_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint7" to="Path3D/car" method="_on_in_checkpoint_7_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint7" to="Path3D/npc" method="_on_in_checkpoint_7_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint7" to="Path3D/npc2" method="_on_in_checkpoint_7_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint7" to="Path3D/npc3" method="_on_in_checkpoint_7_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint8" to="Path3D/car" method="_on_in_checkpoint_8_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint8" to="Path3D/npc" method="_on_in_checkpoint_8_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint8" to="Path3D/npc2" method="_on_in_checkpoint_8_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint8" to="Path3D/npc3" method="_on_in_checkpoint_8_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint9" to="Path3D/car" method="_on_in_checkpoint_9_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint9" to="Path3D/npc" method="_on_in_checkpoint_9_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint9" to="Path3D/npc2" method="_on_in_checkpoint_9_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint9" to="Path3D/npc3" method="_on_in_checkpoint_9_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint10" to="Path3D/car" method="_on_in_checkpoint_10_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint10" to="Path3D/npc" method="_on_in_checkpoint_10_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint10" to="Path3D/npc2" method="_on_in_checkpoint_10_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint10" to="Path3D/npc3" method="_on_in_checkpoint_10_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint11" to="Path3D/car" method="_on_in_checkpoint_11_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint11" to="Path3D/npc" method="_on_in_checkpoint_11_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint11" to="Path3D/npc2" method="_on_in_checkpoint_11_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint11" to="Path3D/npc3" method="_on_in_checkpoint_11_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint12" to="Path3D/car" method="_on_in_checkpoint_12_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint12" to="Path3D/npc" method="_on_in_checkpoint_12_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint12" to="Path3D/npc2" method="_on_in_checkpoint_12_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint12" to="Path3D/npc3" method="_on_in_checkpoint_12_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/car" method="_on_in_checkpoint_13_body_entered"]
 [connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/npc" method="_on_in_checkpoint_13_body_entered"]
-[connection signal="body_entered" from="Path3D/car" to="Path3D/car" method="_on_body_entered"]
-[connection signal="finished" from="Path3D/car/Crash" to="Path3D/car" method="_on_crash_finished"]
-[connection signal="body_entered" from="Path3D/npc" to="Path3D/npc" method="_on_body_entered"]
-[connection signal="body_entered" from="Path3D/npc2" to="Path3D/npc2" method="_on_body_entered"]
-[connection signal="body_entered" from="Path3D/npc3" to="Path3D/npc3" method="_on_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/npc2" method="_on_in_checkpoint_13_body_entered"]
+[connection signal="body_entered" from="Node3D/in_checkpoint13" to="Path3D/npc3" method="_on_in_checkpoint_13_body_entered"]

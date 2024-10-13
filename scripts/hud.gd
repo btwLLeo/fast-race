@@ -19,10 +19,11 @@ func sort_pos(a, b) -> bool:
 	return a.progress > b.progress
 
 func _ready() -> void:
-	$Speedometer.position.x = (get_window().size.x / 1280.0) * 379
-	$Speedometer.position.y = (get_window().size.y / 720.0) * 510
-	$Speedometer.scale.x = (get_window().size.x / 1280.0) * 0.22
-	$Speedometer.scale.y = (get_window().size.y / 720.0) * 0.22
+	Engine.max_fps = 144
+	$Speedometer.position.x = (get_window().size.x / 1920.0) * 400
+	$Speedometer.position.y = (get_window().size.y / 1080.0) * 550
+	$Speedometer.scale.x = (get_window().size.x / 1920.0) * 0.25
+	$Speedometer.scale.y = (get_window().size.y / 1080.0) * 0.25
 	for i in range(Global.n_enemies + 1, len(all_cars)):
 		all_cars[i].position.y = -100
 		all_cars[i].set_process(false)
@@ -54,15 +55,13 @@ func _process(delta: float) -> void:
 	cars.sort_custom(sort_pos)
 	$posizione.text = ordinal_position(min(Global.n_enemies, cars.find($"../Path3D/car")) + 1)
 	if st && !en:
-		$"../Path3D/car".can_move = true
-		$"../Path3D/npc".can_move = true
-		$"../Path3D/npc2".can_move = true
-		$"../Path3D/npc3".can_move = true
+		if not $"../Path3D/car".can_move:
+			$"../Path3D/car".can_move = true
+			$"../Path3D/npc".can_move = true
+			$"../Path3D/npc2".can_move = true
+			$"../Path3D/npc3".can_move = true
 		time += delta
 	if en:
-		for x in cars:
-			print(x.name)
-			print(x.progress)
 		Global.classifica = classifica
 		Global.tempo = $timer.text
 		Global.posizione = $posizione.text
