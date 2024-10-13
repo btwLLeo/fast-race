@@ -32,7 +32,7 @@ var can_move = false
 func _ready() -> void:
 	follow.h_offset = randf_range(-0.5, 0.5)
 	max_torque = randf_range(30.0, 50.0)
-	max_speed = randf_range(60.0, 80.0)
+	max_speed = randf_range(Global.max_speed, 4 * Global.max_speed / 3)
 
 func _physics_process(delta: float) -> void:
 	if can_move:
