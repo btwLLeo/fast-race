@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://dgu4ps22b2sdt"]
+[gd_scene load_steps=30 format=3 uid="uid://dgu4ps22b2sdt"]
 
 [ext_resource type="PackedScene" uid="uid://com23jpyunhfo" path="res://scenes/circuito.tscn" id="1_afkvq"]
 [ext_resource type="Texture2D" uid="uid://cywwa3jqhgcr0" path="res://assets/Sky_t.png" id="2_165mp"]
@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://b4jdmjjgod2ji" path="res://audio/off.wav" id="12_nwcpx"]
 [ext_resource type="AudioStream" uid="uid://ce1i0mksh0owp" path="res://audio/on.wav" id="13_vgq4g"]
 [ext_resource type="AudioStream" uid="uid://bq685sn1726a5" path="res://audio/crash.mp3" id="14_baqyt"]
+[ext_resource type="Texture2D" uid="uid://epnu5y251r86" path="res://assets/free-red-arrow.png" id="15_ekvwp"]
 [ext_resource type="PackedScene" uid="uid://dv2wv0vaapjfu" path="res://scenes/start.tscn" id="15_xk8lq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_we6u2"]
@@ -62,6 +63,7 @@ point_count = 42
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lofbd"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("15_ekvwp")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ef2e3"]
 material = SubResource("StandardMaterial3D_lofbd")
