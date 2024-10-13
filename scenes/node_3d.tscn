@@ -61,6 +61,7 @@ _data = {
 point_count = 42
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lofbd"]
+transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("15_ekvwp")
@@ -401,7 +402,7 @@ stream = ExtResource("14_baqyt")
 volume_db = 12.0
 
 [node name="sagoma" type="MeshInstance3D" parent="Path3D/car"]
-transform = Transform3D(0.685056, 0, -0.728491, 0, 1, 0, 0.728491, 0, 0.685056, -0.352257, 7.16189, -3.69372)
+transform = Transform3D(-0.0735339, 0, 0.997293, 0, 1, 0, -0.997293, 0, -0.0735339, -0.352257, 7.16189, -3.69372)
 mesh = SubResource("PlaneMesh_ef2e3")
 skeleton = NodePath("../../../Node3D")
 
